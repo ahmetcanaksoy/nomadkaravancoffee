@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Nomâd Karavan Coffee | Tatvan</title>
   <link rel="icon" type="image/jpeg" href="nomadlogo.jpg">
-  <link rel="shortcut" type="image/jpeg" href="nomadlogo.jpg">
+  <link rel="shortcut icon" type="image/jpeg" href="nomadlogo.jpg">
   <link rel="apple-touch-icon" href="nomadlogo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -199,8 +199,41 @@
 
     .card-panel-box { background: linear-gradient(145deg, rgba(54, 61, 69, 0.88) 0%, rgba(26, 45, 36, 0.92) 100%); backdrop-filter: blur(14px); border: 1.5px solid var(--card-border); border-radius: 24px; padding: 22px; box-shadow: var(--shadow-3d); }
     .card-panel-box.rez-highlight { border: 1.5px solid rgba(234, 88, 12, 0.5); background: linear-gradient(145deg, rgba(60, 67, 77, 0.92) 0%, rgba(24, 52, 39, 0.95) 100%); }
+    .card-panel-box.music-highlight { border: 1.5px solid rgba(192, 132, 252, 0.55); background: linear-gradient(145deg, rgba(56, 48, 74, 0.92) 0%, rgba(24, 48, 38, 0.95) 100%); }
     .card-panel-box h3 { font-size: 1.04rem; font-weight: 900; color: #ffffff; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .card-panel-box p { font-size: 0.76rem; color: var(--slate-muted); margin-bottom: 10px; line-height: 1.38; }
+
+    .music-queue-status {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      text-align: center;
+      display: none;
+    }
+    .music-queue-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #a855f7 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 14px;
+      margin: 6px 0;
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+    }
+    .music-song-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+    .music-sub-note {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
 
     .rez-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 2px; }
     .rez-type-btn { background: rgba(28, 33, 39, 0.92); border: 1.5px solid var(--card-border); border-radius: 14px; padding: 11px 6px; color: #cbd5e1; font-size: 0.76rem; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; transition: all 0.15s; }
@@ -215,6 +248,7 @@
     .form-textarea { resize: none; height: 74px; }
     .btn-primary-action { background: linear-gradient(135deg, var(--fire-orange) 0%, #c2410c 100%); color: #ffffff; border: none; padding: 14px; border-radius: 14px; font-size: 0.9rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px var(--fire-glow); transition: transform 0.15s; text-decoration: none; }
     .btn-primary-action:active { transform: scale(0.98); }
+    .btn-music-submit { background: linear-gradient(135deg, #a855f7 0%, var(--fire-orange) 100%); color: #ffffff; font-weight: 900; box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35); }
     .btn-rez-submit { background: linear-gradient(135deg, var(--fire-amber) 0%, var(--fire-orange) 100%); color: #0f172a; font-weight: 900; box-shadow: 0 6px 20px var(--fire-glow); }
 
     footer { text-align: center; padding: 26px 16px 40px; color: var(--slate-muted); font-size: 0.74rem; border-top: 1px solid var(--card-border); background: rgba(22, 27, 30, 0.96); margin-top: 20px; }
@@ -449,6 +483,26 @@
       </button>
     </div>
 
+    <div class="section-wrap wave-item wave-3 qr-only" id="canli-muzik-wrap" style="display:none;">
+      <div class="card-panel-box music-highlight">
+        <h3>🎵 Canlı Müzik İstek Parça</h3>
+        <p>Masanızdan istek parçanızı gönderin; sıranızı canlı olarak buradan takip edin.</p>
+        <form class="form-stack" onsubmit="canliMuzikIstegiGonder(event)">
+          <input type="text" id="muzik-istek-input" class="form-input" maxlength="100" placeholder="Şarkı veya sanatçı adı yazın..." required>
+          <button type="submit" class="btn-primary-action btn-music-submit">
+            <span>İstek Parçayı Gönder</span><span>🎵</span>
+          </button>
+        </form>
+
+        <div class="music-queue-status" id="music-queue-status">
+          <div style="font-size:0.72rem; font-weight:800; color:#d8b4fe; text-transform:uppercase; letter-spacing:0.6px;">Şarkı Sıranız</div>
+          <div class="music-queue-badge" id="music-queue-rank">#1</div>
+          <div class="music-song-title" id="music-queue-song">-</div>
+          <div class="music-sub-note" id="music-queue-desc">İsteğiniz sıraya alındı.</div>
+        </div>
+      </div>
+    </div>
+
     <div class="section-wrap wave-item wave-3" id="rez-section-wrap">
       <div class="card-panel-box rez-highlight">
         <h3>📅 Rezervasyon</h3>
@@ -477,9 +531,7 @@
           <button type="submit" class="btn-primary-action btn-rez-submit"><span>Rezervasyon Oluştur</span><span>✓</span></button>
         </form>
       </div>
-    </div>
-
-    <div class="section-wrap wave-item wave-4" id="menu-cta-wrap">
+<div class="section-wrap wave-item wave-4" id="menu-cta-wrap">
       <button class="btn-giant-menu" style="z-index: 5;" onclick="navigasyon('menu', 'kategoriler')">
         <div class="giant-left">
           <div class="giant-icon-box">☕</div>
@@ -728,6 +780,8 @@
     let stokDurumu = {};
     let sonStokImzasi = "";
     let secilenRastgeleUrun = null;
+    let aktifMuzikIstekId = isMasaModu ? (sessionStorage.getItem(`nomad_muzik_istek_${masaNo}`) || null) : null;
+    let aktifMuzikSarkiAdi = isMasaModu ? (sessionStorage.getItem(`nomad_muzik_sarki_${masaNo}`) || "") : "";
 
     const kategoriBasliklari = {
       cay: "Çay & Bitki Çayları",
@@ -943,6 +997,79 @@
 
     function kahveMi(u) {
       return u && (u.kategori === 'sicak' || u.kategori === 'soguk' || u.kategori === 'osmanli_kahve');
+    }
+
+    async function canliMuzikIstegiGonder(e) {
+      e.preventDefault();
+      if (!isMasaModu) return;
+      const inputEl = document.getElementById('muzik-istek-input');
+      const sarki = (inputEl.value || '').trim();
+      if (!sarki) return;
+
+      const saatStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      const zamanDamgasi = Date.now();
+
+      try {
+        const res = await fetch(`${FIREBASE_URL}/canli_muzik_istekleri.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            masaNo: String(masaNo),
+            sarki: sarki,
+            saat: saatStr,
+            zamanDamgasi: zamanDamgasi
+          })
+        });
+        const created = await res.json();
+        if (created && created.name) {
+          aktifMuzikIstekId = created.name;
+          aktifMuzikSarkiAdi = sarki;
+          sessionStorage.setItem(`nomad_muzik_istek_${masaNo}`, aktifMuzikIstekId);
+          sessionStorage.setItem(`nomad_muzik_sarki_${masaNo}`, aktifMuzikSarkiAdi);
+        }
+        inputEl.value = '';
+        bildirimGoster("İstek parçanız sıraya eklendi!", "🎵");
+        await canliMuzikSiramiGuncelle();
+      } catch (err) {
+        bildirimGoster("İstek gönderilemedi, tekrar deneyin.", "⚠️");
+      }
+    }
+
+    async function canliMuzikSiramiGuncelle() {
+      const box = document.getElementById('music-queue-status');
+      if (!isMasaModu || !aktifMuzikIstekId) {
+        if (box) box.style.display = 'none';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${FIREBASE_URL}/canli_muzik_istekleri.json?t=${Date.now()}`);
+        const data = await res.json();
+        if (!data || !data[aktifMuzikIstekId]) {
+          box.style.display = 'block';
+          document.getElementById('music-queue-rank').innerText = "Çalındı / Tamamlandı";
+          document.getElementById('music-queue-song').innerText = aktifMuzikSarkiAdi || "İstek Parçanız";
+          document.getElementById('music-queue-desc').innerText = "Parçanız listeden kaldırıldı. Yeni istek gönderebilirsiniz.";
+          return;
+        }
+
+        const siraliListe = Object.entries(data).sort((a, b) => {
+          const zA = Number(a[1]?.zamanDamgasi || 0);
+          const zB = Number(b[1]?.zamanDamgasi || 0);
+          return zA - zB;
+        });
+
+        const index = siraliListe.findIndex(([key]) => key === aktifMuzikIstekId);
+        box.style.display = 'block';
+        if (index !== -1) {
+          const siraNo = index + 1;
+          document.getElementById('music-queue-rank').innerText = `${siraNo}. Sırada`;
+          document.getElementById('music-queue-song').innerText = data[aktifMuzikIstekId].sarki || aktifMuzikSarkiAdi;
+          document.getElementById('music-queue-desc').innerText = siraNo === 1
+            ? "Sıradaki parça sizin isteğiniz!"
+            : `Önünüzde ${siraNo - 1} parça bulunuyor.`;
+        }
+      } catch (err) {}
     }
 
     function sugarModalAc(urunId) {
@@ -1830,6 +1957,8 @@
       sepet = {}; ozelKahveSepeti = [];
       siparisDurumBannerGuncelle(null);
       bildirimCubuguKontrol();
+      document.getElementById('canli-muzik-wrap').style.display = 'none';
+      document.getElementById('music-queue-status').style.display = 'none';
       document.getElementById('cart-floating-bar').classList.remove('active');
       document.getElementById('header-badge').classList.add('online-visitor');
       document.getElementById('masa-text').innerText = "Oturum Kapandı";
@@ -1851,9 +1980,11 @@
       if (isMasaModu) {
         masaText.innerText = "Masa " + masaNo;
         document.getElementById('view-home').insertBefore(document.getElementById('menu-cta-wrap'), document.getElementById('rez-section-wrap'));
+        document.getElementById('canli-muzik-wrap').style.display = 'block';
         bildirimCubuguKontrol();
         document.getElementById('btn-bana-birak').style.display = 'flex';
         document.getElementById('btn-adisyon').style.display = 'flex';
+        canliMuzikSiramiGuncelle();
       } else {
         headerBadge.classList.add('online-visitor');
         masaText.innerText = "Online Ziyaretçi";
@@ -1877,10 +2008,16 @@
 
     setInterval(() => {
       stokDurumuCek();
-      if (isMasaModu) masaDurumunuKontrolEt();
+      if (isMasaModu) {
+        masaDurumunuKontrolEt();
+        canliMuzikSiramiGuncelle();
+      }
     }, 3000);
     stokDurumuCek();
-    if (isMasaModu) masaDurumunuKontrolEt();
+    if (isMasaModu) {
+      masaDurumunuKontrolEt();
+      canliMuzikSiramiGuncelle();
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       document.title = orijinalBaslik;
@@ -1915,3 +2052,5 @@
   </script>
 </body>
 </html>
+      
+    </div>
