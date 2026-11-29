@@ -119,6 +119,7 @@
     .btn-hard-reset { background: rgba(239, 68, 68, 0.18); color: #ef4444; border: 1.5px solid rgba(239, 68, 68, 0.5); }
     .btn-stock-mng { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1.5px solid rgba(96, 165, 250, 0.5); }
     .btn-gider-mng { background: rgba(168, 85, 247, 0.2); color: #e9d5ff; border: 1.5px solid rgba(192, 132, 252, 0.55); }
+    .btn-music-mng { background: linear-gradient(135deg, rgba(168, 85, 247, 0.28) 0%, rgba(234, 88, 12, 0.28) 100%); color: #f3e8ff; border: 1.5px solid rgba(216, 180, 254, 0.65); }
     .btn-pdf-ind { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; border: 1.5px solid #6ee7b7; }
 
     .btn-lock-now { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
@@ -227,6 +228,42 @@
     .btn-modal-x { background: rgba(255, 255, 255, 0.1); color: #ffffff; border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 1rem; font-weight: 900; cursor: pointer; }
     .btn-modal-secondary { margin-top: 10px; width: 100%; background: transparent; border: 1px solid rgba(226, 232, 240, 0.25); color: var(--slate-muted); padding: 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
 
+    .music-queue-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(20, 26, 31, 0.92);
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+    .music-order-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #a855f7 0%, var(--fire-orange) 100%);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-music-del {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .pay-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
     .btn-pay-cash { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; border: 1.5px solid #6ee7b7; padding: 14px 12px; border-radius: 16px; font-size: 0.9rem; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35); }
     .btn-pay-card { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: #ffffff; border: 1.5px solid #93c5fd; padding: 14px 12px; border-radius: 16px; font-size: 0.9rem; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35); }
@@ -309,6 +346,11 @@
       <button class="btn-sound-unlock" id="btn-sound" onclick="sesTekBasimAktifEt()">
         <span>🔇</span>
         <span>Sesi Aktif Et</span>
+      </button>
+
+      <button class="btn-eod-open btn-music-mng" id="btn-canli-muzik-panel" onclick="canliMuzikModalAc()">
+        <span>🎵</span>
+        <span id="canli-muzik-btn-text">Canlı Müzik (0)</span>
       </button>
 
       <button class="btn-eod-open btn-stock-mng" onclick="stokYonetimModalAc()">
@@ -421,7 +463,19 @@
     </div>
   </div>
 
-  <div class="kasa-modal" id="modal-stock-management" onclick="if(event.target === this) kasaModalKapat('modal-stock-management')">
+  <div class="kasa-modal" id="modal-canli-muzik" onclick="if(event.target === this) kasaModalKapat('modal-canli-muzik')">
+    <div class="kasa-modal-box">
+      <div class="modal-head">
+        <h3>🎵 Canlı Müzik İstek Sırası</h3>
+        <button class="btn-modal-x" onclick="kasaModalKapat('modal-canli-muzik')">✕</button>
+      </div>
+      <p style="font-size:0.78rem; color:var(--slate-muted); margin-bottom:12px;">
+        İstekler gönderilme öncelik sırasına göre (en erken istek en üstte) listelenir. Çalınan şarkıları sağdaki tuşla silebilirsiniz.
+      </p>
+      <div class="manual-item-list" id="canli-muzik-liste-container"></div>
+    </div>
+  </div>
+<div class="kasa-modal" id="modal-stock-management" onclick="if(event.target === this) kasaModalKapat('modal-stock-management')">
     <div class="kasa-modal-box">
       <div class="modal-head">
         <h3 id="stock-modal-title">📦 Ürün Stok Yönetimi</h3>
@@ -803,6 +857,8 @@
     let canliMasalar = {};
     let gunSonuKayitlari = {};
     let gunlukGiderler = {};
+    let canliMuzikIstekleri = {};
+    let bilinenMuzikSayisi = -1;
     let sonSiparisZamanlari = {};
     let islenenGarsonCagrilari = new Set();
     let islenenSiparisBildirimleri = new Set();
@@ -962,6 +1018,64 @@
       });
     }
 
+    function canliMuzikSiraliListe() {
+      if (!canliMuzikIstekleri || typeof canliMuzikIstekleri !== 'object') return [];
+      return Object.entries(canliMuzikIstekleri)
+        .filter(([, val]) => val && val.sarki)
+        .sort((a, b) => Number(a[1]?.zamanDamgasi || 0) - Number(b[1]?.zamanDamgasi || 0));
+    }
+
+    function canliMuzikSayaciniGuncelle() {
+      const liste = canliMuzikSiraliListe();
+      const btnText = document.getElementById('canli-muzik-btn-text');
+      if (btnText) btnText.innerText = `Canlı Müzik (${liste.length})`;
+    }
+
+    function canliMuzikModalAc() {
+      canliMuzikListesiniCiz();
+      document.getElementById('modal-canli-muzik').style.display = 'flex';
+    }
+
+    function canliMuzikListesiniCiz() {
+      const container = document.getElementById('canli-muzik-liste-container');
+      if (!container) return;
+      const sirali = canliMuzikSiraliListe();
+      canliMuzikSayaciniGuncelle();
+
+      if (sirali.length === 0) {
+        container.innerHTML = `<div style="text-align:center; color:var(--slate-muted); padding:20px; font-size:0.84rem;">Sırada bekleyen canlı müzik isteği bulunmuyor.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      sirali.forEach(([key, item], idx) => {
+        const row = document.createElement('div');
+        row.className = 'music-queue-row';
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+            <div class="music-order-num">${idx + 1}</div>
+            <div style="min-width:0;">
+              <div style="font-size:0.9rem; font-weight:900; color:#ffffff; word-break:break-word;">${item.sarki}</div>
+              <div style="font-size:0.74rem; color:#d8b4fe; font-weight:800; margin-top:2px;">Masa ${item.masaNo || '-'} • ⏰ ${item.saat || '-'}</div>
+            </div>
+          </div>
+          <button type="button" class="btn-music-del" onclick="canliMuzikIstegiSil('${key}')">Sil ✕</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    async function canliMuzikIstegiSil(key) {
+      if (!key) return;
+      try {
+        await fetch(`${FIREBASE_URL}/canli_muzik_istekleri/${key}.json`, { method: 'DELETE' });
+        delete canliMuzikIstekleri[key];
+        canliMuzikListesiniCiz();
+      } catch (e) {
+        alert("İstek silinemedi, bağlantıyı kontrol edin.");
+      }
+    }
+
     async function buluttanVeriCek() {
       if (!kasaAcik) return;
 
@@ -1042,6 +1156,18 @@
               fetch(`${FIREBASE_URL}/garson_cagrilari/${cKey}.json`, { method: 'DELETE' });
             }
           }
+        }
+
+        const muzikRes = await fetch(`${FIREBASE_URL}/canli_muzik_istekleri.json?t=${Date.now()}`);
+        canliMuzikIstekleri = (await muzikRes.json()) || {};
+        const yeniMuzikSayisi = canliMuzikSiraliListe().length;
+        if (bilinenMuzikSayisi !== -1 && yeniMuzikSayisi > bilinenMuzikSayisi) {
+          calSiparisSesi();
+        }
+        bilinenMuzikSayisi = yeniMuzikSayisi;
+        canliMuzikSayaciniGuncelle();
+        if (document.getElementById('modal-canli-muzik').style.display === 'flex') {
+          canliMuzikListesiniCiz();
         }
 
         const rezRes = await fetch(`${FIREBASE_URL}/rezervasyonlar.json`);
@@ -1991,6 +2117,7 @@
             await fetch(`${FIREBASE_URL}/kapali_oturumlar.json`, { method: 'DELETE' });
             await fetch(`${FIREBASE_URL}/siparis_bildirimleri.json`, { method: 'DELETE' });
             await fetch(`${FIREBASE_URL}/garson_cagrilari.json`, { method: 'DELETE' });
+            await fetch(`${FIREBASE_URL}/canli_muzik_istekleri.json`, { method: 'DELETE' });
             alert("Harika! Yeni gün başlatıldı, tüm masalar 0'landı.");
             location.reload();
           } catch (e) { alert("Bağlantı hatası oluştu."); }
@@ -2006,6 +2133,7 @@
             await fetch(`${FIREBASE_URL}/masalar.json`, { method: 'DELETE' });
             await fetch(`${FIREBASE_URL}/gun_sonu.json`, { method: 'DELETE' });
             await fetch(`${FIREBASE_URL}/giderler.json`, { method: 'DELETE' });
+            await fetch(`${FIREBASE_URL}/canli_muzik_istekleri.json`, { method: 'DELETE' });
             await fetch(`${FIREBASE_URL}/kapali_oturumlar.json`, { method: 'DELETE' });
             await fetch(`${FIREBASE_URL}/siparis_bildirimleri.json`, { method: 'DELETE' });
             await fetch(`${FIREBASE_URL}/garson_cagrilari.json`, { method: 'DELETE' });
@@ -2436,3 +2564,4 @@
   </script>
 </body>
 </html>
+  
