@@ -1,1 +1,2056 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Nomâd Karavan Coffee | Tatvan</title>
+  <link rel="icon" type="image/jpeg" href="nomadlogo.jpg">
+  <link rel="shortcut" type="image/jpeg" href="nomadlogo.jpg">
+  <link rel="apple-touch-icon" href="nomadlogo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-green-deep: #13221b;
+      --bg-slate-gray: #1f252b;
+      --card-gray-surface: rgba(54, 61, 69, 0.82);
+      --card-green-tint: rgba(24, 48, 37, 0.85);
+      --card-border: rgba(203, 213, 225, 0.25);
+      --silver-gray: #e2e8f0;
+      --slate-muted: #cbd5e1;
+      --forest-green: #1b4d36;
+      --emerald-bright: #10b981;
+      --fire-orange: #ea580c;
+      --fire-amber: #f59e0b;
+      --fire-glow: rgba(234, 88, 12, 0.45);
+      --text-main: #f8fafc;
+      --shadow-3d: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(165deg, #1b2428 0%, #14261d 48%, #1d2127 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.loading-lock {
+      overflow: hidden !important;
+      height: 100vh;
+    }
+
+    #intro-splash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 99999;
+      background: radial-gradient(circle at center, #253336 0%, #121c17 65%, #16181c 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #intro-splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .splash-aura {
+      position: absolute; width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.35) 0%, rgba(16, 185, 129, 0.15) 50%, transparent 72%);
+      filter: blur(55px); animation: auraPulse 2.8s ease-in-out infinite alternate; z-index: 1;
+    }
+    @keyframes auraPulse {
+      from { transform: scale(0.92); opacity: 0.55; }
+      to { transform: scale(1.15); opacity: 0.95; }
+    }
+    .splash-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; }
+    .splash-sub-badge { font-size: 0.76rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 800; color: var(--fire-amber); margin-bottom: 6px; }
+    .splash-brand-title { font-size: 2rem; font-weight: 900; letter-spacing: -0.5px; color: #ffffff; line-height: 1.1; margin-bottom: 30px; }
+    .splash-brand-title span { background: linear-gradient(135deg, var(--fire-amber) 0%, var(--fire-orange) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .orbit-system { position: relative; width: 170px; height: 170px; display: flex; align-items: center; justify-content: center; margin-bottom: 32px; }
+    .orbit-ring { position: absolute; inset: 6px; border-radius: 50%; border: 2.5px solid transparent; border-top: 2.5px solid var(--fire-orange); border-right: 2.5px solid var(--emerald-bright); border-bottom: 2.5px solid var(--silver-gray); box-shadow: 0 0 22px rgba(234, 88, 12, 0.35); animation: spinEnergy 1.6s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+    .orbit-ring-pulse { position: absolute; inset: -6px; border-radius: 50%; border: 1px dashed rgba(203, 213, 225, 0.35); animation: spinCounter 6s linear infinite; }
+    @keyframes spinEnergy { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCounter { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .caravan-core-stage { width: 118px; height: 118px; border-radius: 50%; background: linear-gradient(145deg, #323942 0%, #192d23 100%); border: 2px solid rgba(226, 232, 240, 0.45); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 20px rgba(0,0,0,0.65), 0 8px 24px rgba(0,0,0,0.45); z-index: 3; overflow: hidden; }
+    .caravan-logo-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+
+    .progress-box { width: 220px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .progress-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.12); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--emerald-bright) 0%, var(--fire-amber) 55%, var(--fire-orange) 100%); border-radius: 20px; transition: width 0.08s linear; }
+    .progress-status-text { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; letter-spacing: 0.5px; }
+    .progress-number { color: var(--fire-amber); font-weight: 900; }
+
+    .wave-item { opacity: 0; transform: translateY(-28px) scale(0.97); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    body.wave-start .wave-item { opacity: 1; transform: translateY(0) scale(1); }
+    body.wave-start .wave-1 { transition-delay: 0.05s; }
+    body.wave-start .wave-2 { transition-delay: 0.15s; }
+    body.wave-start .wave-3 { transition-delay: 0.25s; }
+    body.wave-start .wave-4 { transition-delay: 0.35s; }
+    body.wave-start .wave-5 { transition-delay: 0.45s; }
+    body.wave-start .wave-6 { transition-delay: 0.55s; }
+    body.wave-start .wave-7 { transition-delay: 0.65s; }
+
+    .ambient-glow-1 { position: fixed; top: -60px; left: -60px; width: 340px; height: 340px; background: radial-gradient(circle, rgba(234, 88, 12, 0.22) 0%, transparent 70%); filter: blur(55px); z-index: 0; pointer-events: none; }
+    .ambient-glow-2 { position: fixed; bottom: 8%; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(27, 77, 54, 0.34) 0%, transparent 70%); filter: blur(60px); z-index: 0; pointer-events: none; }
+
+    header { position: sticky; top: 0; z-index: 100; background: linear-gradient(90deg, rgba(35, 41, 48, 0.94) 0%, rgba(22, 40, 31, 0.94) 100%); backdrop-filter: blur(18px); border-bottom: 1.5px solid rgba(234, 88, 12, 0.32); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-emblem { width: 48px; height: 48px; background: linear-gradient(145deg, #3c444f 0%, #1c382b 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(245, 158, 11, 0.55); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); flex-shrink: 0; overflow: hidden; }
+    .brand-logo-emblem img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .brand-info h1 { font-size: 0.96rem; font-weight: 900; color: #ffffff; letter-spacing: -0.2px; }
+    .brand-info p { font-size: 0.72rem; color: var(--fire-amber); font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; }
+    .table-chip { background: rgba(234, 88, 12, 0.22); border: 1.5px solid var(--fire-orange); color: #fed7aa; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .table-chip.online-visitor { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .table-dot { width: 8px; height: 8px; background: var(--fire-orange); border-radius: 50%; box-shadow: 0 0 8px var(--fire-orange); }
+    .table-chip.online-visitor .table-dot { background: var(--emerald-bright); box-shadow: 0 0 8px var(--emerald-bright); }
+
+    .order-tracker-banner { display: none; margin: 14px 16px 0; border-radius: 20px; padding: 18px; position: relative; z-index: 20; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42); transition: all 0.3s ease; background: linear-gradient(145deg, rgba(31, 41, 55, 0.95) 0%, rgba(17, 24, 39, 0.98) 100%); border: 1.5px solid rgba(245, 158, 11, 0.4); }
+    .tracker-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .tracker-title-row h3 { font-size: 0.94rem; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 6px; }
+    .tracker-title-row span { font-size: 0.74rem; background: var(--fire-amber); color: #0f172a; padding: 4px 10px; border-radius: 10px; font-weight: 900; }
+
+    .tracker-stepper { display: flex; justify-content: space-between; position: relative; }
+    .tracker-line-bg { position: absolute; top: 12px; left: 10px; right: 10px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; z-index: 1; }
+    .tracker-line-fill { position: absolute; top: 12px; left: 10px; width: 0%; height: 4px; background: var(--emerald-bright); border-radius: 4px; z-index: 2; transition: width 0.4s ease; box-shadow: 0 0 10px var(--emerald-bright); }
+
+    .tracker-step { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .tracker-circle { width: 28px; height: 28px; border-radius: 50%; background: #1e293b; border: 2px solid #475569; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #94a3b8; transition: all 0.3s ease; }
+    .tracker-label { font-size: 0.68rem; font-weight: 800; color: #94a3b8; transition: all 0.3s ease; }
+
+    .tracker-step.iletildi .tracker-circle { background: #3b82f6; border-color: #60a5fa; color: #fff; box-shadow: 0 0 12px rgba(59, 130, 246, 0.5); }
+    .tracker-step.iletildi .tracker-label { color: #93c5fd; }
+
+    .tracker-step.hazirlaniyor .tracker-circle { background: var(--fire-orange); border-color: var(--fire-amber); color: #fff; box-shadow: 0 0 12px var(--fire-glow); animation: pulseStep 1.5s infinite; }
+    .tracker-step.hazirlaniyor .tracker-label { color: #fdba74; }
+
+    .tracker-step.hazir .tracker-circle { background: var(--emerald-bright); border-color: #34d399; color: #064e3b; box-shadow: 0 0 12px rgba(16, 185, 129, 0.5); }
+    .tracker-step.hazir .tracker-label { color: #a7f3d0; }
+
+    @keyframes pulseStep { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+    .btn-bana-birak { width: 100%; margin-top: 12px; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); border: 1.5px solid #a78bfa; border-radius: 20px; padding: 15px 18px; display: none; align-items: center; justify-content: space-between; cursor: pointer; color: #ffffff; box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4); z-index: 5; transition: transform 0.15s; }
+    .btn-bana-birak:active { transform: scale(0.98); }
+
+    .btn-adisyon-gecmisi { width: 100%; margin-top: 12px; background: linear-gradient(145deg, rgba(54, 61, 69, 0.9) 0%, rgba(27, 47, 38, 0.9) 100%); border: 1.5px solid var(--emerald-bright); border-radius: 20px; padding: 15px 18px; display: none; align-items: center; justify-content: space-between; cursor: pointer; color: #ffffff; box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2); z-index: 5; }
+    .btn-adisyon-gecmisi:active { transform: scale(0.98); }
+
+    .product-card.out-of-stock { opacity: 0.6; pointer-events: none; filter: grayscale(100%); position: relative; }
+    .out-of-stock-badge { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #ffffff; font-size: 0.65rem; font-weight: 900; padding: 4px 8px; border-radius: 8px; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.5); letter-spacing: 0.5px; }
+
+    .cart-summary-list { max-height: 40vh; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .cart-summary-item { background: rgba(22, 28, 32, 0.85); border: 1px solid var(--card-border); padding: 12px; border-radius: 12px; }
+    .cart-summary-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .cart-summary-name { font-size: 0.86rem; font-weight: 800; color: #fff; }
+    .cart-summary-right { display: flex; align-items: center; gap: 8px; }
+    .cart-summary-price { font-size: 0.9rem; font-weight: 900; color: var(--fire-amber); white-space: nowrap; }
+    .cart-mini-qty { display: flex; align-items: center; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+    .cart-mini-btn { background: transparent; border: none; color: #fff; width: 24px; height: 24px; font-size: 0.9rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .cart-mini-btn.plus { background: var(--fire-orange); color: #fff; }
+    .cart-mini-num { min-width: 20px; text-align: center; font-size: 0.78rem; font-weight: 800; color: #fff; }
+    .cart-mini-del { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.55); color: #fca5a5; width: 24px; height: 24px; border-radius: 8px; font-size: 0.75rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .btn-clear-cart { width: 100%; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5; padding: 9px; border-radius: 12px; font-size: 0.78rem; font-weight: 800; cursor: pointer; margin-bottom: 6px; }
+    .cart-note-input { width: 100%; background: rgba(15, 23, 42, 0.6); border: 1px dashed rgba(245, 158, 11, 0.4); padding: 8px 12px; border-radius: 8px; font-size: 0.78rem; color: #fff; outline: none; margin-top: 4px; }
+    .cart-note-input::placeholder { color: rgba(203, 213, 225, 0.5); }
+    .cart-note-input:focus { border-color: var(--fire-amber); background: rgba(15, 23, 42, 0.9); }
+
+    .notif-perm-bar { display: none; margin: 12px 16px 0; background: rgba(54, 61, 69, 0.85); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 16px; padding: 11px 14px; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 20; }
+    .notif-perm-bar span { font-size: 0.75rem; font-weight: 700; color: #f8fafc; }
+    .btn-enable-notif { background: var(--fire-orange); color: #ffffff; border: none; padding: 7px 12px; border-radius: 10px; font-size: 0.74rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
+
+    .view-page { display: none; position: relative; z-index: 10; }
+    .view-page.active { display: block; }
+
+    .hero-card { margin: 16px 16px 20px; aspect-ratio: 16 / 10.6; border-radius: 24px; overflow: hidden; position: relative; box-shadow: var(--shadow-3d); border: 1.5px solid rgba(234, 88, 12, 0.45); background: #232730; }
+    .hero-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .section-wrap { padding: 0 16px; margin-bottom: 20px; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .quick-grid.visitor-mode { grid-template-columns: repeat(2, 1fr); }
+    .service-btn { background: linear-gradient(145deg, rgba(58, 65, 74, 0.88) 0%, rgba(28, 49, 39, 0.88) 100%); backdrop-filter: blur(14px); border: 1.5px solid var(--card-border); border-radius: 20px; padding: 14px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: var(--text-main); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32); cursor: pointer; transition: all 0.2s; }
+    .service-btn:active { transform: scale(0.95); border-color: var(--fire-amber); background: rgba(234, 88, 12, 0.25); }
+    .service-icon { font-size: 1.4rem; display: flex; align-items: center; justify-content: center; }
+    .service-name { font-size: 0.74rem; font-weight: 800; color: #f1f5f9; text-align: center; }
+
+    .btn-giant-menu { width: 100%; background: linear-gradient(135deg, #ea580c 0%, #374151 50%, #1b4d36 100%); color: #ffffff; border: 1.5px solid rgba(245, 158, 11, 0.5); padding: 24px 20px; border-radius: 26px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 14px 36px var(--fire-glow); transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; z-index: 5; }
+    .btn-giant-menu:active { transform: scale(0.97); }
+    .giant-left { display: flex; align-items: center; gap: 16px; text-align: left; }
+    .giant-icon-box { width: 58px; height: 58px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px); border: 1.5px solid rgba(255, 255, 255, 0.38); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; flex-shrink: 0; }
+    .giant-text-sub { font-size: 0.74rem; color: #fed7aa; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .giant-text-main { font-size: 1.32rem; font-weight: 900; letter-spacing: -0.4px; color: #ffffff; line-height: 1.2; }
+    .giant-arrow-circle { width: 44px; height: 44px; background: #1a2421; border: 1.5px solid rgba(245, 158, 11, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #ffffff; font-weight: 900; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); flex-shrink: 0; }
+
+    .btn-craft-banner { width: 100%; margin-top: 12px; background: linear-gradient(145deg, rgba(58, 65, 74, 0.9) 0%, rgba(27, 54, 41, 0.92) 100%); border: 1.5px solid rgba(245, 158, 11, 0.48); border-radius: 20px; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: #ffffff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38); z-index: 5; }
+    .btn-craft-banner:active { transform: scale(0.98); }
+
+    .social-banner-box { background: linear-gradient(145deg, rgba(56, 63, 72, 0.88) 0%, rgba(26, 48, 38, 0.9) 100%); backdrop-filter: blur(14px); border: 1.5px solid var(--card-border); border-radius: 22px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-3d); text-decoration: none; }
+    .social-left { display: flex; align-items: center; gap: 14px; }
+    .insta-svg { width: 32px; height: 32px; }
+    .social-title { font-size: 0.94rem; font-weight: 800; color: #ffffff; }
+    .social-sub { font-size: 0.74rem; color: var(--fire-amber); font-weight: 700; }
+    .social-arrow { font-size: 1.2rem; color: var(--fire-amber); font-weight: 800; }
+
+    .card-panel-box { background: linear-gradient(145deg, rgba(54, 61, 69, 0.88) 0%, rgba(26, 45, 36, 0.92) 100%); backdrop-filter: blur(14px); border: 1.5px solid var(--card-border); border-radius: 24px; padding: 22px; box-shadow: var(--shadow-3d); }
+    .card-panel-box.rez-highlight { border: 1.5px solid rgba(234, 88, 12, 0.5); background: linear-gradient(145deg, rgba(60, 67, 77, 0.92) 0%, rgba(24, 52, 39, 0.95) 100%); }
+    .card-panel-box.music-highlight { border: 1.5px solid rgba(192, 132, 252, 0.55); background: linear-gradient(145deg, rgba(56, 48, 74, 0.92) 0%, rgba(24, 48, 38, 0.95) 100%); }
+    .card-panel-box h3 { font-size: 1.04rem; font-weight: 900; color: #ffffff; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .card-panel-box p { font-size: 0.76rem; color: var(--slate-muted); margin-bottom: 10px; line-height: 1.38; }
+
+    .music-queue-status {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      text-align: center;
+      display: none;
+    }
+    .music-queue-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #a855f7 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 14px;
+      margin: 6px 0;
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+    }
+    .music-song-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+    .music-sub-note {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .rez-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 2px; }
+    .rez-type-btn { background: rgba(28, 33, 39, 0.92); border: 1.5px solid var(--card-border); border-radius: 14px; padding: 11px 6px; color: #cbd5e1; font-size: 0.76rem; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; transition: all 0.15s; }
+    .rez-type-btn.selected { background: linear-gradient(135deg, rgba(234, 88, 12, 0.35) 0%, rgba(27, 77, 54, 0.45) 100%); border-color: var(--fire-amber); color: #ffffff; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35); }
+
+    .form-stack { display: flex; flex-direction: column; gap: 10px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-input, .form-select, .form-textarea { width: 100%; background: rgba(26, 31, 37, 0.94); border: 1px solid var(--card-border); padding: 12px 14px; border-radius: 14px; font-size: 0.85rem; color: #ffffff; outline: none; transition: border-color 0.2s; color-scheme: dark; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--fire-amber); box-shadow: 0 0 12px var(--fire-glow); }
+    .form-input.input-error { border-color: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+    .field-error-text { color: #f87171; font-size: 0.74rem; font-weight: 800; margin-top: -4px; display: none; }
+    .form-textarea { resize: none; height: 74px; }
+    .btn-primary-action { background: linear-gradient(135deg, var(--fire-orange) 0%, #c2410c 100%); color: #ffffff; border: none; padding: 14px; border-radius: 14px; font-size: 0.9rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px var(--fire-glow); transition: transform 0.15s; text-decoration: none; }
+    .btn-primary-action:active { transform: scale(0.98); }
+    .btn-music-submit { background: linear-gradient(135deg, #a855f7 0%, var(--fire-orange) 100%); color: #ffffff; font-weight: 900; box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35); }
+    .btn-rez-submit { background: linear-gradient(135deg, var(--fire-amber) 0%, var(--fire-orange) 100%); color: #0f172a; font-weight: 900; box-shadow: 0 6px 20px var(--fire-glow); }
+
+    footer { text-align: center; padding: 26px 16px 40px; color: var(--slate-muted); font-size: 0.74rem; border-top: 1px solid var(--card-border); background: rgba(22, 27, 30, 0.96); margin-top: 20px; }
+    footer a { color: var(--fire-amber); text-decoration: none; font-weight: 800; }
+
+    .menu-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: rgba(26, 33, 36, 0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--card-border); position: sticky; top: 73px; z-index: 95; }
+    .btn-back-home { background: rgba(54, 61, 69, 0.9); border: 1px solid var(--card-border); color: var(--fire-amber); padding: 8px 14px; border-radius: 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .btn-show-cats { background: rgba(245, 158, 11, 0.18); border: 1px solid var(--fire-amber); color: var(--fire-amber); padding: 8px 12px; border-radius: 14px; font-size: 0.78rem; font-weight: 900; cursor: pointer; }
+
+    .menu-search-wrap { padding: 10px 16px; background: rgba(22, 29, 30, 0.95); border-bottom: 1px solid var(--card-border); }
+
+    .category-square-grid { padding: 18px 16px 140px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cat-square-card { position: relative; aspect-ratio: 1 / 1; border-radius: 22px; overflow: hidden; border: 1.5px solid rgba(245, 158, 11, 0.42); background: linear-gradient(145deg, #2d353e 0%, #1a3327 100%); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42); cursor: pointer; transition: transform 0.18s ease; }
+    .cat-square-card:active { transform: scale(0.96); }
+    .cat-square-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-square-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.55) 55%, rgba(12, 20, 17, 0.94) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; }
+    .cat-square-title { font-size: 0.96rem; font-weight: 900; color: #ffffff; line-height: 1.2; margin-bottom: 3px; }
+    .cat-square-count { font-size: 0.72rem; font-weight: 800; color: var(--fire-amber); }
+
+    .menu-tabs { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; scrollbar-width: none; background: rgba(24, 32, 33, 0.92); backdrop-filter: blur(12px); position: sticky; top: 132px; z-index: 90; border-bottom: 1px solid var(--card-border); }
+    .menu-tabs::-webkit-scrollbar { display: none; }
+    .tab-pill { background: rgba(54, 61, 69, 0.88); border: 1px solid var(--card-border); color: var(--slate-muted); padding: 10px 18px; border-radius: 20px; font-size: 0.84rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
+    .tab-pill.craft-tab { border-color: rgba(245, 158, 11, 0.55); color: var(--fire-amber); }
+    .tab-pill.active { background: linear-gradient(135deg, var(--fire-orange) 0%, var(--forest-green) 100%); border-color: var(--fire-amber); color: #ffffff; font-weight: 900; box-shadow: 0 4px 16px var(--fire-glow); }
+
+    .product-list { padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 140px; }
+    .category-divider-heading { font-size: 0.95rem; font-weight: 900; color: var(--fire-amber); text-transform: uppercase; letter-spacing: 0.8px; padding: 10px 6px 4px; border-bottom: 1.5px solid rgba(245, 158, 11, 0.32); margin-top: 6px; }
+
+    .craft-studio { background: linear-gradient(145deg, rgba(54, 61, 69, 0.92) 0%, rgba(25, 48, 37, 0.95) 100%); border: 1.5px solid rgba(245, 158, 11, 0.45); border-radius: 24px; padding: 20px 16px; box-shadow: var(--shadow-3d); display: flex; flex-direction: column; gap: 18px; }
+    .craft-group-title { font-size: 0.8rem; font-weight: 900; color: var(--fire-amber); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+    .craft-options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .craft-chip { background: rgba(26, 31, 37, 0.94); border: 1.5px solid var(--card-border); border-radius: 14px; padding: 12px 10px; color: #e2e8f0; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.15s; }
+    .craft-chip span.c-price { font-size: 0.75rem; color: var(--fire-amber); font-weight: 800; }
+    .craft-chip.selected { background: rgba(234, 88, 12, 0.28); border-color: var(--fire-amber); color: #ffffff; }
+    .craft-summary-box { background: rgba(22, 28, 30, 0.95); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 16px; padding: 14px; }
+
+    .product-card { background: linear-gradient(145deg, rgba(54, 61, 69, 0.86) 0%, rgba(27, 47, 38, 0.9) 100%); backdrop-filter: blur(14px); border: 1.5px solid var(--card-border); border-radius: 22px; padding: 14px; display: flex; gap: 14px; align-items: center; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); min-height: 110px; }
+    .product-card.special-card { border-color: rgba(245, 158, 11, 0.65); background: linear-gradient(145deg, rgba(68, 56, 44, 0.9) 0%, rgba(28, 52, 40, 0.94) 100%); }
+
+    .product-thumb { width: 95px; height: 95px; border-radius: 16px; object-fit: cover; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0,0,0,0.4); border: 1px solid rgba(226, 232, 240, 0.25); background: #1e262c; }
+    .cat-square-card .product-thumb-fallback { width: 100%; height: 100%; border-radius: 22px; border: none; background: linear-gradient(145deg, #232a32 0%, #14281e 100%); font-size: 3rem; opacity: 0.8; }
+    .product-thumb-fallback { width: 95px; height: 95px; border-radius: 16px; flex-shrink: 0; background: linear-gradient(145deg, #2d3740 0%, #193126 100%); border: 1.5px solid rgba(245, 158, 11, 0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--fire-amber); font-size: 1.7rem; }
+    .product-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 95px; }
+    .prod-title { font-size: 0.98rem; font-weight: 800; color: #ffffff; line-height: 1.25; margin-bottom: 4px; }
+    .prod-desc { font-size: 0.75rem; color: var(--slate-muted); line-height: 1.35; margin-bottom: 6px; }
+    .prod-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .prod-price { font-size: 1.1rem; font-weight: 900; color: var(--fire-amber); }
+    .qty-box { display: flex; align-items: center; background: rgba(24, 29, 34, 0.94); border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border); }
+    .qty-btn { background: transparent; border: none; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: #ffffff; cursor: pointer; font-weight: 700; }
+    .qty-btn.plus { background: var(--fire-orange); color: #ffffff; cursor: pointer; }
+    .qty-num { min-width: 26px; text-align: center; font-size: 0.88rem; font-weight: 800; color: #ffffff; }
+
+    .sugar-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .sugar-modal-btn { background: rgba(24, 29, 34, 0.92); border: 1.5px solid var(--card-border); color: #ffffff; padding: 12px 10px; border-radius: 12px; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 0.15s; }
+    .sugar-modal-btn.selected { background: rgba(234, 88, 12, 0.28); border-color: var(--fire-amber); color: var(--fire-amber); }
+
+    .visitor-qr-note { font-size: 0.72rem; font-weight: 800; color: #a7f3d0; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); padding: 5px 10px; border-radius: 10px; }
+    .visitor-bottom-banner { position: fixed; bottom: 16px; left: 14px; right: 14px; background: rgba(32, 39, 43, 0.96); border: 1.5px solid rgba(245, 158, 11, 0.5); border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 150; box-shadow: 0 12px 32px rgba(0,0,0,0.65); }
+
+    .floating-cart-bar { position: fixed; bottom: 20px; left: 14px; right: 14px; background: linear-gradient(135deg, #2b323b 0%, #1b4d36 100%); border: 1.5px solid rgba(245, 158, 11, 0.55); border-radius: 22px; padding: 14px 20px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65); z-index: 160; transform: translateY(180%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .floating-cart-bar.active { transform: translateY(0); }
+    .cart-summary { display: flex; flex-direction: column; }
+    .cart-total-badge { font-size: 0.74rem; color: #cbd5e1; font-weight: 600; }
+    .cart-price-sum { font-size: 1.25rem; font-weight: 900; color: var(--fire-amber); }
+    .btn-create-order { background: var(--fire-orange); color: #ffffff; border: none; padding: 12px 22px; border-radius: 14px; font-size: 0.92rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 6px 18px var(--fire-glow); }
+
+    .toast-box { position: fixed; top: 84px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--fire-orange); color: #ffffff; padding: 10px 22px; border-radius: 20px; font-size: 0.85rem; font-weight: 900; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px var(--fire-glow); z-index: 300; opacity: 0; pointer-events: none; transition: all 0.25s ease; }
+    .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .custom-modal { display: none; position: fixed; inset: 0; background: rgba(16, 22, 20, 0.88); backdrop-filter: blur(12px); z-index: 250; align-items: center; justify-content: center; padding: 24px; }
+    .modal-card { background: linear-gradient(145deg, #2d343d 0%, #193126 100%); border-radius: 24px; padding: 28px 22px; text-align: center; max-width: 330px; width: 100%; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); border: 1.5px solid rgba(245, 158, 11, 0.45); animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-circle-icon { width: 60px; height: 60px; border-radius: 50%; background: rgba(234, 88, 12, 0.22); color: var(--fire-amber); font-size: 1.8rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+
+    .wifi-info-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .wifi-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--slate-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+    .wifi-ssid-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+    .wifi-pass-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--fire-amber);
+      letter-spacing: 1px;
+      background: rgba(234, 88, 12, 0.16);
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      padding: 8px 12px;
+      border-radius: 10px;
+      user-select: all;
+    }
+
+    .taxi-badge-pill { display: inline-block; background: rgba(245, 158, 11, 0.18); border: 1px solid var(--fire-amber); color: var(--fire-amber); font-size: 0.74rem; font-weight: 900; padding: 5px 12px; border-radius: 20px; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .btn-modal-secondary { margin-top: 10px; width: 100%; background: transparent; border: 1px solid rgba(226, 232, 240, 0.25); color: var(--slate-muted); padding: 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body class="loading-lock">
+
+  <div id="intro-splash">
+    <div class="splash-aura"></div>
+    <div class="splash-content">
+      <div class="splash-sub-badge">Tatvan</div>
+      <h2 class="splash-brand-title">HOŞ GELDİNİZ<span>.</span></h2>
+      <div class="orbit-system">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring-pulse"></div>
+        <div class="caravan-core-stage">
+          <img class="caravan-logo-img" src="nomadlogo.jpg" alt="Nomâd Karavan Coffee Logo">
+        </div>
+      </div>
+      <div class="progress-box">
+        <div class="progress-track"><div class="progress-fill" id="splash-bar"></div></div>
+        <div class="progress-status-text"><span id="splash-text">Özel Lezzetler Hazırlanıyor</span> <span class="progress-number" id="splash-num">%0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <header>
+    <div class="brand-wrap">
+      <div class="brand-logo-emblem">
+        <img src="nomadlogo.jpg" alt="Nomâd Karavan Coffee">
+      </div>
+      <div class="brand-info">
+        <h1>NOMÂD KARAVAN COFFEE</h1>
+        <p>Tatvan</p>
+      </div>
+    </div>
+    <div class="table-chip" id="header-badge">
+      <span class="table-dot"></span>
+      <span id="masa-text">Masa 12</span>
+    </div>
+  </header>
+
+  <div class="toast-box" id="toast-notify">
+    <span id="toast-icon">✓</span>
+    <span id="toast-msg">İşlem Başarılı</span>
+  </div>
+
+  <div class="notif-perm-bar" id="notif-perm-bar">
+    <span>🔔 Siparişiniz hazır olduğunda bildirim gelsin mi?</span>
+    <button class="btn-enable-notif" onclick="bildirimIzniIste()">İzin Ver</button>
+  </div>
+
+  <div class="order-tracker-banner" id="order-tracker-banner">
+    <div class="tracker-title-row">
+      <h3>☕ Canlı Sipariş Durumu</h3>
+      <span id="tracker-time">00:00</span>
+    </div>
+    <div class="tracker-stepper">
+      <div class="tracker-line-bg"></div>
+      <div class="tracker-line-fill" id="tracker-line"></div>
+      <div class="tracker-step iletildi" id="step-1">
+        <div class="tracker-circle">✓</div>
+        <div class="tracker-label">İletildi</div>
+      </div>
+      <div class="tracker-step" id="step-2">
+        <div class="tracker-circle">⏳</div>
+        <div class="tracker-label">Hazırlanıyor</div>
+      </div>
+      <div class="tracker-step" id="step-3">
+        <div class="tracker-circle">🎉</div>
+        <div class="tracker-label">Hazır</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-page active" id="view-home">
+    <div class="hero-card wave-item wave-1">
+      <img src="karavan-kapak.jpg" alt="Nomâd Karavan Cafe Tatvan">
+    </div>
+
+    <div class="section-wrap wave-item wave-2">
+      <div class="quick-grid" id="quick-actions-grid">
+        <div class="service-btn qr-only" onclick="wifiModalAc()">
+          <span class="service-icon">📶</span>
+          <span class="service-name">Wi-Fi</span>
+        </div>
+        <div class="service-btn qr-only" onclick="garsonCagir()">
+          <span class="service-icon">🔔</span>
+          <span class="service-name">Garson</span>
+        </div>
+        <div class="service-btn" onclick="haritayiAc()">
+          <span class="service-icon">📍</span>
+          <span class="service-name">Konum</span>
+        </div>
+        <div class="service-btn" onclick="taksiModalAc()">
+          <span class="service-icon">🚕</span>
+          <span class="service-name">Taksi</span>
+        </div>
+      </div>
+
+      <button class="btn-bana-birak qr-only wave-item wave-2" id="btn-bana-birak" onclick="banaBirakSecimiYap()">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-size:1.8rem;">🎲</span>
+          <div style="text-align:left;">
+            <div style="font-size:0.96rem; font-weight:900;">KARARSIZ MISIN?</div>
+            <div style="font-size:0.75rem; color:#ddd;">Bana Bırak, Senin İçin Seçeyim</div>
+          </div>
+        </div>
+        <span style="font-size:1.4rem;">→</span>
+      </button>
+
+      <button class="btn-adisyon-gecmisi qr-only wave-item wave-2" id="btn-adisyon" onclick="adisyonGecmisiAc()">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-size:1.8rem;">🧾</span>
+          <div style="text-align:left;">
+            <div style="font-size:0.96rem; font-weight:900;">MASA HESABIM</div>
+            <div style="font-size:0.75rem; color:var(--emerald-bright);">Geçmiş Siparişler & Toplam Tutar</div>
+          </div>
+        </div>
+        <span style="font-size:1.4rem; color:var(--emerald-bright);">→</span>
+      </button>
+    </div>
+
+    <div class="section-wrap wave-item wave-3 qr-only" id="canli-muzik-wrap" style="display:none;">
+      <div class="card-panel-box music-highlight">
+        <h3>🎵 Canlı Müzik İstek Parça</h3>
+        <p>Masanızdan istek parçanızı gönderin; sıranızı canlı olarak buradan takip edin.</p>
+        <form class="form-stack" onsubmit="canliMuzikIstegiGonder(event)">
+          <input type="text" id="muzik-istek-input" class="form-input" maxlength="100" placeholder="Şarkı veya sanatçı adı yazın..." required>
+          <button type="submit" class="btn-primary-action btn-music-submit">
+            <span>İstek Parçayı Gönder</span><span>🎵</span>
+          </button>
+        </form>
+
+        <div class="music-queue-status" id="music-queue-status">
+          <div style="font-size:0.72rem; font-weight:800; color:#d8b4fe; text-transform:uppercase; letter-spacing:0.6px;">Şarkı Sıranız</div>
+          <div class="music-queue-badge" id="music-queue-rank">#1</div>
+          <div class="music-song-title" id="music-queue-song">-</div>
+          <div class="music-sub-note" id="music-queue-desc">İsteğiniz sıraya alındı.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-wrap wave-item wave-3" id="rez-section-wrap">
+      <div class="card-panel-box rez-highlight">
+        <h3>📅 Rezervasyon</h3>
+        <p>Ateş başı keyfi, masa rezervasyonu veya canlı müzik geceleri için alanınızı seçip bilgilerinizi doldurun.</p>
+        <form class="form-stack" onsubmit="rezervasyonGonder(event)" novalidate>
+          <div class="rez-type-grid">
+            <div class="rez-type-btn selected" id="rez-opt-ates" onclick="rezTurSec('Ateş Başı')"><span style="font-size:1.15rem;">🔥</span><span>Ateş Başı</span></div>
+            <div class="rez-type-btn" id="rez-opt-masa" onclick="rezTurSec('Masa Rezervasyonu')"><span style="font-size:1.15rem;">🪑</span><span>Masa</span></div>
+            <div class="rez-type-btn" id="rez-opt-muzik" onclick="rezTurSec('Canlı Müzik')"><span style="font-size:1.15rem;">🎵</span><span>Canlı Müzik</span></div>
+          </div>
+          <input type="text" id="rez-ad" class="form-input" placeholder="Adınız Soyadınız">
+          <input type="tel" id="rez-tel" class="form-input" inputmode="tel" maxlength="14" placeholder="Telefon Numaranız (05XX XXX XX XX)" oninput="telefonHataTemizle()" required>
+          <div class="field-error-text" id="rez-tel-error">Geçerli bir telefon numarası giriniz.</div>
+          <div class="form-row-2">
+            <input type="date" id="rez-tarih" class="form-input">
+            <input type="time" id="rez-saat" class="form-input" value="20:00">
+          </div>
+          <select id="rez-kisi" class="form-select">
+            <option value="2 Kişi">2 Kişi</option>
+            <option value="3 Kişi">3 Kişi</option>
+            <option value="4 Kişi" selected>4 Kişi</option>
+            <option value="5-6 Kişi">5 - 6 Kişi</option>
+            <option value="7+ Kişi (Grup)">7+ Kişi (Grup)</option>
+          </select>
+          <textarea id="rez-istek" class="form-textarea" placeholder="Özel İstekleriniz (Doğum günü vb.)"></textarea>
+          <button type="submit" class="btn-primary-action btn-rez-submit"><span>Rezervasyon Oluştur</span><span>✓</span></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section-wrap wave-item wave-4" id="menu-cta-wrap">
+      <button class="btn-giant-menu" style="z-index: 5;" onclick="navigasyon('menu', 'kategoriler')">
+        <div class="giant-left">
+          <div class="giant-icon-box">☕</div>
+          <div>
+            <div class="giant-text-sub" id="menu-cta-sub">Masanızdan Hemen Sipariş Verin</div>
+            <div class="giant-text-main" id="menu-cta-main">MENÜYÜ İNCELE & SİPARİŞ VER</div>
+          </div>
+        </div>
+        <div class="giant-arrow-circle">→</div>
+      </button>
+
+      <button class="btn-craft-banner" onclick="navigasyon('menu', 'tasarla')">
+        <div style="display:flex; align-items:center; gap:12px; text-align:left;">
+          <span style="font-size:1.5rem;">✨</span>
+          <div>
+            <div style="font-size:0.92rem; font-weight:900; color:var(--fire-amber);">KENDİ KAHVENİ TASARLA</div>
+            <div style="font-size:0.74rem; color:#cbd5e1;" id="craft-banner-sub">Sütünü, şurubunu ve espresso shot sayını seç</div>
+          </div>
+        </div>
+        <span style="font-size:1.2rem; font-weight:900; color:var(--fire-amber);">→</span>
+      </button>
+    </div>
+
+    <div class="section-wrap wave-item wave-5">
+      <a class="social-banner-box" href="https://instagram.com/nomadkaravancoffee" target="_blank">
+        <div class="social-left">
+          <svg class="insta-svg" viewBox="0 0 24 24" fill="none">
+            <defs><linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></linearGradient></defs>
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#igGrad)" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="4.2" stroke="url(#igGrad)" stroke-width="2.2"/>
+            <circle cx="17.5" cy="6.5" r="1.3" fill="url(#igGrad)"/>
+          </svg>
+          <div><div class="social-title">@nomadkaravancoffee</div><div class="social-sub">Bizi Instagram'da Keşfedin</div></div>
+        </div>
+        <span class="social-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="section-wrap wave-item wave-6">
+      <div class="card-panel-box">
+        <h3>✉️ İstek, Öneri ve Şikayet</h3>
+        <p>Deneyiminizi daha iyi kılmak adına her türlü geri bildiriminizi önemsiyoruz.</p>
+        <form class="form-stack" onsubmit="mailGonder(event)">
+          <input type="text" id="fb-ad" class="form-input" placeholder="Adınız Soyadınız" required>
+          <textarea id="fb-mesaj" class="form-textarea" placeholder="Görüş, öneri veya şikayetinizi yazınız..." required></textarea>
+          <button type="submit" class="btn-primary-action"><span>Geri Bildirimi İlet</span><span>→</span></button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="wave-item wave-7">
+      <p style="font-weight:800; color:#ffffff; margin-bottom:4px;">NOMÂD KARAVAN COFFEE • TATVAN</p>
+      <p>Instagram: <a href="https://instagram.com/nomadkaravancoffee" target="_blank">@nomadkaravancoffee</a></p>
+    </footer>
+  </div>
+
+  <div class="view-page" id="view-menu">
+    <div class="menu-header-bar">
+      <button class="btn-back-home" onclick="navigasyon('home')"><span>←</span><span>Ana Sayfa</span></button>
+      <span style="font-size:0.95rem; font-weight:900; color:#ffffff;">Nomâd Menü</span>
+      <button class="btn-show-cats" id="btn-kategorilere-don" style="display:none;" onclick="kategorileriGoster()">⊞ Kategoriler</button>
+    </div>
+
+    <div class="menu-tabs" id="menu-tabs-bar" style="display:none;">
+      <button class="tab-pill craft-tab" id="tab-tasarla" onclick="tabSec('tasarla')">✨ Kendi Kahveni Tasarla</button>
+      <button class="tab-pill" id="tab-hepsi" onclick="tabSec('hepsi')">Tümü</button>
+      <button class="tab-pill" id="tab-cay" onclick="tabSec('cay')">Çay & Bitki Çayları</button>
+      <button class="tab-pill" id="tab-sicak_icecek" onclick="tabSec('sicak_icecek')">Sıcak İçecekler</button>
+      <button class="tab-pill" id="tab-sicak" onclick="tabSec('sicak')">Sıcak Kahveler</button>
+      <button class="tab-pill" id="tab-soguk" onclick="tabSec('soguk')">Soğuk Kahveler</button>
+      <button class="tab-pill" id="tab-osmanli_kahve" onclick="tabSec('osmanli_kahve')">Osmanlı Kahveleri</button>
+      <button class="tab-pill" id="tab-frozen" onclick="tabSec('frozen')">Frozenler</button>
+      <button class="tab-pill" id="tab-milkshake" onclick="tabSec('milkshake')">Milkshake Çeşitleri</button>
+      <button class="tab-pill" id="tab-kokteyl" onclick="tabSec('kokteyl')">Kokteyller & Redbull Kokteyl</button>
+      <button class="tab-pill" id="tab-fastfood" onclick="tabSec('fastfood')">Tostlar</button>
+      <button class="tab-pill" id="tab-mesrubat" onclick="tabSec('mesrubat')">Meşrubatlar</button>
+      <button class="tab-pill" id="tab-tatli" onclick="tabSec('tatli')">Pasta & Tatlı Çeşitleri</button>
+      <button class="tab-pill" id="tab-kuruyemis" onclick="tabSec('kuruyemis')">Kuruyemiş & Meyve</button>
+      <button class="tab-pill" id="tab-kestane" onclick="tabSec('kestane')">Kestane & Patates</button>
+      <button class="tab-pill" id="tab-nargile" onclick="tabSec('nargile')">Nargile</button>
+    </div>
+
+    <div class="menu-search-wrap" id="menu-search-wrap">
+      <input type="text" id="menu-search-input" class="form-input" placeholder="🔍 Menüde ürün ara (Salep, Dibek, Menengiç, Patlamış Mısır, Nargile...)" oninput="menuAraDegisti()">
+    </div>
+
+    <div class="category-square-grid" id="category-squares-container"></div>
+    <div class="product-list" id="products-list" style="display:none;"></div>
+
+    <div class="visitor-bottom-banner" id="visitor-menu-banner" style="display:none;">
+      <span style="font-size:0.78rem; font-weight:800; color:#f8fafc;">Sipariş vermek için masanızdaki QR kodu okutunuz.</span>
+      <button class="btn-create-order" style="padding:8px 14px; font-size:0.78rem; white-space:nowrap;" onclick="rezervasyonaGit()">Rezervasyon</button>
+    </div>
+  </div>
+
+  <div class="floating-cart-bar" id="cart-floating-bar">
+    <div class="cart-summary">
+      <span class="cart-total-badge" id="cart-items-count">0 Ürün Seçildi</span>
+      <span class="cart-price-sum" id="cart-total-price">0 ₺</span>
+    </div>
+    <button class="btn-create-order" onclick="sepetOzetiniAc()">
+      <span>Siparişi Ver</span><span>→</span>
+    </button>
+  </div>
+
+  <div class="custom-modal" id="modal-wifi" onclick="if(event.target === this) modalKapat('modal-wifi')">
+    <div class="modal-card" style="max-width: 340px;">
+      <div class="modal-circle-icon">📶</div>
+      <h3 style="font-size:1.15rem; font-weight:900; color:#ffffff; margin-bottom:12px;">Ücretsiz Wi-Fi</h3>
+      <div class="wifi-info-box">
+        <div class="wifi-label">İnternet Adı (Ağ)</div>
+        <div class="wifi-ssid-val" id="wifi-ssid-text">NomâdKaravan</div>
+        <div class="wifi-label">Wi-Fi Şifresi</div>
+        <div class="wifi-pass-val" id="wifi-pass-text">Nomadkaravan1</div>
+      </div>
+      <button type="button" class="btn-create-order" style="width:100%; justify-content:center; padding:13px;" onclick="wifiSifreKopyala()">
+        📋 Şifreyi Kopyala
+      </button>
+      <button type="button" class="btn-modal-secondary" onclick="modalKapat('modal-wifi')">Kapat</button>
+    </div>
+  </div>
+
+  <div class="custom-modal" id="modal-sugar-select" onclick="if(event.target === this) sugarModalKapat()">
+    <div class="modal-card" style="max-width: 350px; text-align:center;">
+      <h3 id="sugar-modal-title" style="font-size:1.1rem; font-weight:900; color:#fff; margin-bottom:6px;">Şeker Seçiniz</h3>
+      <p style="font-size:0.78rem; color:var(--slate-muted); margin-bottom:14px;">Sepete eklemek için şeker tercihini seçiniz.</p>
+      <div class="sugar-modal-grid">
+        <button type="button" class="sugar-modal-btn" id="sugar-opt-0" onclick="sugarSecenekIsaretle('Sade')">Sade</button>
+        <button type="button" class="sugar-modal-btn" id="sugar-opt-1" onclick="sugarSecenekIsaretle('Az Şekerli')">Az Şekerli</button>
+        <button type="button" class="sugar-modal-btn" id="sugar-opt-2" onclick="sugarSecenekIsaretle('Orta Şekerli')">Orta Şekerli</button>
+        <button type="button" class="sugar-modal-btn" id="sugar-opt-3" onclick="sugarSecenekIsaretle('Çok Şekerli')">Çok Şekerli</button>
+      </div>
+      <div id="sugar-err-msg" style="color:#f87171; font-size:0.75rem; font-weight:800; margin-bottom:10px; display:none;">Lütfen önce şeker seçeneğini seçin.</div>
+      <button type="button" class="btn-create-order" style="width:100%; justify-content:center;" onclick="sugarOnaylaVeSepeteEkle()">
+        ✓ Sepete Ekle
+      </button>
+      <button type="button" class="btn-modal-secondary" onclick="sugarModalKapat()">Vazgeç</button>
+    </div>
+  </div>
+
+  <div class="custom-modal" id="modal-cart-summary" onclick="if(event.target === this) modalKapat('modal-cart-summary')">
+    <div class="modal-card" style="max-width: 400px; text-align:center;">
+      <h3 style="font-size:1.15rem; font-weight:900; color:#fff; margin-bottom:12px;">Sepetiniz & Notlar</h3>
+      <p style="font-size:0.78rem; color:var(--slate-muted); margin-bottom:14px;">Baristamıza veya mutfağa iletmek istediğiniz özel notları ürünlerin altına yazabilirsiniz.</p>
+      <div class="cart-summary-list" id="cart-summary-items"></div>
+      <button type="button" class="btn-clear-cart" id="btn-clear-cart" onclick="sepetiTamamenTemizle()">🗑 Tümünü Temizle</button>
+      <button class="btn-create-order" style="width:100%; justify-content:center; padding:14px; font-size:0.95rem; margin-top:6px;" onclick="siparisiGonder()">
+        ✓ Siparişi Onayla ve Gönder
+      </button>
+      <button class="btn-modal-secondary" onclick="modalKapat('modal-cart-summary')">Menüye Dön</button>
+    </div>
+  </div>
+
+  <div class="custom-modal" id="modal-adisyon-history" onclick="if(event.target === this) modalKapat('modal-adisyon-history')">
+    <div class="modal-card" style="max-width: 400px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid var(--card-border); padding-bottom:10px; margin-bottom:12px;">
+        <h3 style="font-size:1.1rem; font-weight:900; color:#fff; display:flex; align-items:center; gap:8px;">
+          <span>🧾</span> Masa Adisyon Özeti
+        </h3>
+        <button style="background:none; border:none; color:var(--slate-muted); font-size:1.2rem; font-weight:900; cursor:pointer;" onclick="modalKapat('modal-adisyon-history')">✕</button>
+      </div>
+      <div id="adisyon-items-container" style="max-height: 45vh; overflow-y:auto; margin-bottom:14px; display:flex; flex-direction:column; gap:8px;"></div>
+      <div style="border-top:1.5px solid rgba(16, 185, 129, 0.4); padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.9rem; font-weight:800; color:var(--slate-muted);">Masa Toplamı:</span>
+        <span id="adisyon-total-amount" style="font-size:1.4rem; font-weight:900; color:var(--emerald-bright);">0 ₺</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal" id="modal-bana-birak" onclick="if(event.target === this) modalKapat('modal-bana-birak')">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-circle-icon" style="font-size:2.2rem; background:rgba(139, 92, 246, 0.2); color:#a78bfa;">🎲</div>
+      <h3 style="font-size:1.2rem; font-weight:900; color:#ffffff; margin-bottom:6px;">Senin İçin Seçtiğimiz Lezzet</h3>
+      <p style="font-size:0.8rem; color:var(--slate-muted); margin-bottom:16px;">Bugün bunu denemeye ne dersin?</p>
+      <div id="bana-birak-product" style="background:rgba(15, 23, 42, 0.6); border:1.5px solid #a78bfa; border-radius:16px; padding:16px; margin-bottom:16px;">
+        <div id="bb-ikon" style="font-size:2.5rem; margin-bottom:8px;">☕</div>
+        <div id="bb-isim" style="font-size:1.1rem; font-weight:900; color:#fff; margin-bottom:4px;">-</div>
+        <div id="bb-fiyat" style="font-size:1.2rem; font-weight:900; color:var(--fire-amber);">0 ₺</div>
+      </div>
+      <button class="btn-create-order" style="width:100%; justify-content:center; background:linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); margin-bottom:8px; box-shadow:0 6px 18px rgba(139, 92, 246, 0.3);" onclick="banaBirakSepeteEkle()">
+        Sepete Ekle ✓
+      </button>
+      <button class="btn-modal-secondary" onclick="banaBirakSecimiYap()">🎲 Başka Seç</button>
+    </div>
+  </div>
+
+  <div class="custom-modal" id="modal-nargile-sef" onclick="if(event.target === this) modalKapat('modal-nargile-sef')">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-circle-icon">💨</div>
+      <h3 style="font-size:1.15rem; font-weight:900; color:#ffffff; margin-bottom:6px;">Nargile Şefini Çağır</h3>
+      <p style="font-size:0.78rem; color:var(--slate-muted); margin-bottom:16px;">Masaya ne getirilmesini istersiniz?</p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-primary-action" onclick="nargileSefiCagir('Köz İsteği')">🔥 Köz İsteği</button>
+        <button class="btn-primary-action" onclick="nargileSefiCagir('Lüle Değişimi')">🔄 Lüle Değişimi</button>
+        <button class="btn-primary-action" onclick="nargileSefiCagir('Genel Destek')">💨 Genel Destek</button>
+      </div>
+      <button class="btn-modal-secondary" onclick="modalKapat('modal-nargile-sef')">Vazgeç</button>
+    </div>
+  </div>
+
+  <div class="custom-modal" id="modal-success">
+    <div class="modal-card">
+      <div class="modal-circle-icon" id="modal-icon">✓</div>
+      <h3 id="modal-title" style="font-size:1.2rem; font-weight:900; color:#ffffff; margin-bottom:8px;">Siparişiniz İletildi!</h3>
+      <p id="modal-desc" style="font-size:0.82rem; color:var(--slate-muted); line-height:1.45; margin-bottom:20px;">
+        Siparişiniz baristaya ve kasaya anlık olarak düştü. Hemen hazırlanıp masanıza servis edilecek.
+      </p>
+      <button class="btn-create-order" style="width:100%; justify-content:center;" onclick="modalKapat('modal-success')">Tamam</button>
+    </div>
+  </div>
+
+  <div class="custom-modal" id="modal-taxi" onclick="if(event.target === this) modalKapat('modal-taxi')">
+    <div class="modal-card">
+      <div class="modal-circle-icon">🚕</div>
+      <span class="taxi-badge-pill">NOMÂD MİSAFİRLERİNE ÖZEL</span>
+      <h3 style="font-size:1.22rem; font-weight:900; color:#ffffff; margin-bottom:8px;">Müşterimize Özel Fiyat</h3>
+      <p style="font-size:0.82rem; color:var(--slate-muted); line-height:1.45; margin-bottom:18px;">
+        Nomâd Karavan Coffee misafirlerine özel indirimli tarife ile dilediğiniz noktaya hızlı ulaşım.
+      </p>
+      <a class="btn-primary-action btn-rez-submit" href="tel:+905362573445" style="width:100%;">
+        <span>📞 Taksiyi Ara</span>
+      </a>
+      <button class="btn-modal-secondary" onclick="modalKapat('modal-taxi')">Vazgeç</button>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_URL = "https://nomad-karavan-default-rtdb.europe-west1.firebasedatabase.app";
+    const WIFI_AG_ADI = "NomâdKaravan";
+    const WIFI_SIFRESI = "Nomadkaravan1";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let rawMasa = urlParams.get('masa');
+    if (!rawMasa && window.location.hash.includes('masa=')) {
+      rawMasa = window.location.hash.split('masa=')[1];
+    }
+
+    let isMasaModu = Boolean(rawMasa && rawMasa.trim() !== "");
+    const masaNo = isMasaModu ? rawMasa.trim() : null;
+    const oturumBaslangic = Date.now();
+    let seciliRezTuru = "Ateş Başı";
+    let sonBilinenDurum = null;
+    let clientAudioCtx = null;
+    const orijinalBaslik = document.title;
+
+    let stokDurumu = {};
+    let sonStokImzasi = "";
+    let secilenRastgeleUrun = null;
+    let aktifMuzikIstekId = isMasaModu ? (sessionStorage.getItem(`nomad_muzik_istek_${masaNo}`) || null) : null;
+    let aktifMuzikSarkiAdi = isMasaModu ? (sessionStorage.getItem(`nomad_muzik_sarki_${masaNo}`) || "") : "";
+
+    const kategoriBasliklari = {
+      cay: "Çay & Bitki Çayları",
+      sicak_icecek: "Sıcak İçecekler",
+      sicak: "Sıcak Kahveler",
+      soguk: "Soğuk Kahveler",
+      osmanli_kahve: "Osmanlı Kahveleri",
+      frozen: "Frozenler",
+      milkshake: "Milkshake Çeşitleri",
+      kokteyl: "Kokteyller & Redbull Kokteyl",
+      fastfood: "Tostlar",
+      mesrubat: "Meşrubatlar",
+      tatli: "Pasta & Tatlı Çeşitleri",
+      kuruyemis: "Kuruyemiş & Meyve",
+      kestane: "Kestane & Patates",
+      nargile: "Nargile"
+    };
+
+    const kategoriIkonlari = {
+      cay: "🫖", sicak_icecek: "🍫", sicak: "☕", soguk: "🧊", osmanli_kahve: "🏺", frozen: "🍧",
+      milkshake: "🥤", kokteyl: "🍹", fastfood: "🥪", mesrubat: "🥫",
+      tatli: "🍰", kuruyemis: "🥜", kestane: "🌰", nargile: "💨"
+    };
+
+    const kategoriKartlari = [
+      { id: "tasarla", ad: "✨ Kendi Kahveni Tasarla", resim: "kat-tasarla.jpg", ikon: "✨" },
+      { id: "hepsi", ad: "Tümü", resim: "kat-tumu.jpg", ikon: "📋" },
+      { id: "cay", ad: "Çay & Bitki Çayları", resim: "kat-cay.jpg", ikon: "🫖" },
+      { id: "sicak_icecek", ad: "Sıcak İçecekler", resim: "kat-sicak-icecek.jpg", ikon: "🍫" },
+      { id: "sicak", ad: "Sıcak Kahveler", resim: "kat-sicak-kahve.jpg", ikon: "☕" },
+      { id: "soguk", ad: "Soğuk Kahveler", resim: "kat-soguk-kahve.jpg", ikon: "🧊" },
+      { id: "osmanli_kahve", ad: "Osmanlı Kahveleri", resim: "kat-osmanli-kahve.jpg", ikon: "🏺" },
+      { id: "frozen", ad: "Frozenler", resim: "kat-frozen.jpg", ikon: "🍧" },
+      { id: "milkshake", ad: "Milkshake Çeşitleri", resim: "kat-milkshake.jpg", ikon: "🥤" },
+      { id: "kokteyl", ad: "Kokteyller & Redbull Kokteyl", resim: "kat-kokteyl.jpg", ikon: "🍹" },
+      { id: "fastfood", ad: "Tostlar", resim: "kat-fastfood.jpg", ikon: "🥪" },
+      { id: "mesrubat", ad: "Meşrubatlar", resim: "kat-mesrubat.jpg", ikon: "🥫" },
+      { id: "tatli", ad: "Pasta & Tatlı Çeşitleri", resim: "kat-tatli.jpg", ikon: "🍰" },
+      { id: "kuruyemis", ad: "Kuruyemiş & Meyve", resim: "kat-kuruyemis-meyve.jpg", ikon: "🥜" },
+      { id: "kestane", ad: "Kestane & Patates", resim: "kat-kestane-patates.jpg", ikon: "🌰" },
+      { id: "nargile", ad: "Nargile", resim: "kat-nargile.jpg", ikon: "💨" }
+    ];
+
+    const urunler = [
+      { id: 601, ad: "Çay", kategori: "cay", aciklama: "", fiyat: 50, resim: "cay.jpg" },
+      { id: 602, ad: "Ada Çayı", kategori: "cay", aciklama: "French press ile demlenmiş doğal aromatik dağ adaçayı yaprakları", fiyat: 160, resim: "ada-cayi.jpg" },
+      { id: 603, ad: "Ihlamur", kategori: "cay", aciklama: "French press demlemesi çiçek ve yaprak ıhlamur, fincan servisi", fiyat: 160, resim: "ihlamur.jpg" },
+      { id: 604, ad: "Yeşil Çay", kategori: "cay", aciklama: "French press ile demlenmiş yumuşak içimli doğal yeşil çay", fiyat: 160, resim: "yesil-cay.jpg" },
+      { id: 605, ad: "Papatya Çayı", kategori: "cay", aciklama: "French press demlemesi doğal kır papatyası çiçekleri", fiyat: 160, resim: "papatya-cayi.jpg" },
+      { id: 606, ad: "Nane Limon", kategori: "cay", aciklama: "French press ile demlenmiş kurutulmuş nane yaprakları ve limon", fiyat: 160, resim: "nane-limon.jpg" },
+      { id: 607, ad: "Hibiscus Çayı", kategori: "cay", aciklama: "French press demlemesi yakut kırmızısı hibiscus çiçeği çayı", fiyat: 160, resim: "hibiscus-cayi.jpg" },
+      { id: 608, ad: "Elma Çayı", kategori: "cay", aciklama: "French press ile demlenmiş elma dilimleri ve tarçın dokunuşu", fiyat: 160, resim: "elma-cayi.jpg" },
+      { id: 609, ad: "Kış Çayı", kategori: "cay", aciklama: "French press demlemesi ıhlamur, zencefil, tarçın ve karanfil harmanı", fiyat: 160, resim: "kis-cayi.jpg" },
+
+      { id: 1301, ad: "Salep", kategori: "sicak_icecek", aciklama: "Sıcak süt ile hazırlanan geleneksel kıvamlı salep, üzeri tarçınlı", fiyat: 180, resim: "salep.jpg" },
+      { id: 1302, ad: "Sıcak Çikolata", kategori: "sicak_icecek", aciklama: "Yoğun kıvamlı gerçek çikolata ve sıcak süt ile hazırlanır", fiyat: 180, resim: "sicak-cikolata.jpg" },
+      { id: 1303, ad: "Muzlu Sıcak Çikolata", kategori: "sicak_icecek", aciklama: "Sıcak çikolata lezzetinin taze muz aromasıyla buluşması", fiyat: 190, resim: "muzlu-sicak-cikolata.jpg" },
+      { id: 1304, ad: "Çilekli Sıcak Çikolata", kategori: "sicak_icecek", aciklama: "Sıcak çikolata lezzetinin çilek aromasıyla özel uyumu", fiyat: 190, resim: "cilekli-sicak-cikolata.jpg" },
+
+      { id: 101, ad: "Nomâd Spesiyal (Sıcak Kahve)", kategori: "sicak", ozel: true, aciklama: "", fiyat: 205, resim: "nomad-spesiyal-sicak.jpg" },
+      { id: 102, ad: "Caffè Latte", kategori: "sicak", aciklama: "Taze çekilmiş espresso ve buharda ısıtılmış kadifemsi süt", fiyat: 200, resim: "caffe-latte.jpg" },
+      { id: 103, ad: "Caffè Mocha", kategori: "sicak", aciklama: "Sıcak espresso, eritilmiş gerçek çikolata ve kadifemsi süt kreması", fiyat: 225, resim: "caffe-mocha.jpg" },
+      { id: 104, ad: "Flat White", kategori: "sicak", aciklama: "Çift shot espresso üzerine mikro köpüklü ipeksi süt", fiyat: 210, resim: "flat-white.jpg" },
+      { id: 105, ad: "Cortado", kategori: "sicak", aciklama: "Eşit oranda çift shot espresso ve sıcak süt dengesi", fiyat: 210, resim: "cortado.jpg" },
+      { id: 106, ad: "Cappuccino", kategori: "sicak", aciklama: "Espresso, sıcak süt ve bol kıvamlı süt kreması köpüğü", fiyat: 200, resim: "cappuccino.jpg" },
+      { id: 107, ad: "Macchiato", kategori: "sicak", aciklama: "Şeffaf fincanda altta süt, ortada yoğun kahve ve üstte beyaz süt köpüğü", fiyat: 200, resim: "macchiato.jpg" },
+      { id: 108, ad: "Americano", kategori: "sicak", aciklama: "Sıcak su ile inceltilmiş zengin aromalı çift shot espresso", fiyat: 190, resim: "americano.jpg" },
+      { id: 109, ad: "Filtre Kahve", kategori: "sicak", aciklama: "Taze kavrulmuş nitelikli çekirdeklerden günlük demleme", fiyat: 170, resim: "filtre-kahve.jpg" },
+      { id: 110, ad: "Espresso", kategori: "sicak", aciklama: "Yoğun gövdeli, altın kremalı tek shot klasik İtalyan espressosu", fiyat: 110, resim: "espresso.jpg" },
+      { id: 111, ad: "Double Espresso", kategori: "sicak", aciklama: "Çift shot yoğun ve yüksek aromalı saf espresso deneyimi", fiyat: 130, resim: "double-espresso.jpg" },
+      { id: 112, ad: "Caramel Latte", kategori: "sicak", aciklama: "Espresso, sıcak süt ve altın karamel şurubu uyumu", fiyat: 225, resim: "caramel-latte.jpg" },
+      { id: 113, ad: "Toffee Nut Latte", kategori: "sicak", aciklama: "Kavrulmuş fındık ve tereyağlı karamel aromalı sıcak latte", fiyat: 225, resim: "toffee-nut-latte.jpg" },
+      { id: 114, ad: "Hazelnut Latte", kategori: "sicak", aciklama: "Taze espresso, sıcak süt ve yoğun fındık aroması", fiyat: 225, resim: "hazelnut-latte.jpg" },
+      { id: 115, ad: "Cookie Latte", kategori: "sicak", aciklama: "Taze kurabiye aroması, sıcak süt ve kadifemsi espresso", fiyat: 225, resim: "cookie-latte.jpg" },
+      { id: 116, ad: "White Chocolate Mocha", kategori: "sicak", aciklama: "Beyaz çikolata kreması, espresso ve buharda ısıtılmış süt", fiyat: 225, resim: "white-chocolate-mocha.jpg" },
+      { id: 117, ad: "Caramel Macchiato", kategori: "sicak", aciklama: "Vanilya aromalı sıcak süt, espresso ve üzeri karamel sos çizgileri", fiyat: 225, resim: "caramel-macchiato.jpg" },
+
+      { id: 201, ad: "Nomâd Spesiyal (Soğuk Kahve)", kategori: "soguk", ozel: true, aciklama: "", fiyat: 210, resim: "nomad-spesiyal-soguk.jpg" },
+      { id: 202, ad: "Iced Latte", kategori: "soguk", aciklama: "Kristal buz parçaları, soğuk taze süt ve çift shot espresso", fiyat: 200, resim: "iced-latte.jpg" },
+      { id: 203, ad: "Iced Mocha", kategori: "soguk", aciklama: "Buzlu süt, yoğun çikolata sosu ve taze espresso birleşimi", fiyat: 220, resim: "iced-mocha.jpg" },
+      { id: 204, ad: "Iced Filter Coffee", kategori: "soguk", aciklama: "Soğutulmuş nitelikli filtre kahve ve bol kristal buz", fiyat: 170, resim: "iced-filter-coffee.jpg" },
+      { id: 205, ad: "Iced Americano", kategori: "soguk", aciklama: "Soğuk su, bol buz ve çift shot espresso ferahlığı", fiyat: 200, resim: "iced-americano.jpg" },
+      { id: 206, ad: "Iced Caramel Latte", kategori: "soguk", aciklama: "Soğuk süt, espresso, buz ve tatlı karamel şurubu", fiyat: 220, resim: "iced-caramel-latte.jpg" },
+      { id: 207, ad: "Iced Toffee Nut Latte", kategori: "soguk", aciklama: "Buzlu süt, kavrulmuş fındık-karamel aroması ve espresso", fiyat: 220, resim: "iced-toffee-nut-latte.jpg" },
+      { id: 208, ad: "Iced Hazelnut Latte", kategori: "soguk", aciklama: "Fındık şurubu, soğuk taze süt, buz ve taze espresso", fiyat: 220, resim: "iced-hazelnut-latte.jpg" },
+      { id: 209, ad: "Iced Cookie Latte", kategori: "soguk", aciklama: "Kurabiye aroması, buzlu süt ve espresso katmanı", fiyat: 220, resim: "iced-cookie-latte.jpg" },
+      { id: 210, ad: "Iced White Chocolate Mocha", kategori: "soguk", aciklama: "Beyaz çikolata sosu, soğuk süt, buz ve espresso", fiyat: 220, resim: "iced-white-chocolate-mocha.jpg" },
+
+      { id: 1401, ad: "Türk Kahvesi", kategori: "osmanli_kahve", aciklama: "Geleneksel yöntemle özenle pişirilmiş köpüklü Türk kahvesi", fiyat: 130, resim: "turk-kahvesi.jpg" },
+      { id: 1402, ad: "Sütlü Türk Kahvesi", kategori: "osmanli_kahve", aciklama: "Süt ve taze Türk kahvesi ile yumuşak içimli özel lezzet", fiyat: 140, resim: "sutlu-turk-kahvesi.jpg" },
+      { id: 1403, ad: "Dibek Kahvesi", kategori: "osmanli_kahve", aciklama: "Taş dibekte dövülmüş yumuşak içimli aromatik dibek kahvesi", fiyat: 130, resim: "dibek-kahvesi.jpg" },
+      { id: 1404, ad: "Menengiç Kahvesi", kategori: "osmanli_kahve", aciklama: "Doğal menengiç meyvesinden hazırlanan sütlü, kadifemsi kahve", fiyat: 130, resim: "menengic-kahvesi.jpg" },
+      { id: 1405, ad: "Double Türk Kahvesi", kategori: "osmanli_kahve", aciklama: "Çift ölçü taze kahveyle hazırlanan yoğun kıvamlı Türk kahvesi", fiyat: 180, resim: "double-turk-kahvesi.jpg" },
+      { id: 1406, ad: "Double Dibek Kahvesi", kategori: "osmanli_kahve", aciklama: "Çift ölçü aromatik dibek kahvesi ile yoğun lezzet", fiyat: 180, resim: "double-dibek-kahvesi.jpg" },
+      { id: 1407, ad: "Double Menengiç Kahvesi", kategori: "osmanli_kahve", aciklama: "Çift ölçü menengiç ile hazırlanan yoğun sütlü kahve", fiyat: 180, resim: "double-menengic-kahvesi.jpg" },
+      { id: 1408, ad: "Double Sütlü Türk Kahvesi", kategori: "osmanli_kahve", aciklama: "Çift ölçü Türk kahvesi ve süt ile hazırlanan özel lezzet", fiyat: 200, resim: "double-sutlu-turk-kahvesi.jpg" },
+
+      { id: 301, ad: "Nomâd Spesiyal (Frozen)", kategori: "frozen", ozel: true, aciklama: "", fiyat: 210, resim: "nomad-spesiyal-frozen.jpg" },
+      { id: 302, ad: "Karadut Frozen", kategori: "frozen", aciklama: "Gerçek karadut özü ve ince kırılmış buz ile ferah kıvam", fiyat: 210, resim: "karadut-frozen.jpg" },
+      { id: 303, ad: "Muz Frozen", kategori: "frozen", aciklama: "Taze muz aroması ve kar buz kıvamında soğuk içecek", fiyat: 210, resim: "muz-frozen.jpg" },
+      { id: 304, ad: "Çilek Frozen", kategori: "frozen", aciklama: "Olgun çilek püresi ve buz kristalleriyle hazırlanan serinletici tat", fiyat: 210, resim: "cilek-frozen.jpg" },
+      { id: 305, ad: "Mango Frozen", kategori: "frozen", aciklama: "Tropikal mango püresi ve ince çekilmiş buz karışımı", fiyat: 210, resim: "mango-frozen.jpg" },
+      { id: 306, ad: "Ananas Frozen", kategori: "frozen", aciklama: "Tatlı ananas özü ve ferahlatıcı kar buz dokusu", fiyat: 210, resim: "ananas-frozen.jpg" },
+      { id: 307, ad: "Mango Ananas Frozen", kategori: "frozen", aciklama: "Tropikal mango ve tatlı ananasın buzla buluşan ikili uyumu", fiyat: 220, resim: "mango-ananas-frozen.jpg" },
+      { id: 308, ad: "Böğürtlen Frozen", kategori: "frozen", aciklama: "Yabani böğürtlen püresi ve serinletici buz karışımı", fiyat: 210, resim: "bogurtlen-frozen.jpg" },
+      { id: 309, ad: "Orman Meyveli Frozen", kategori: "frozen", aciklama: "Çilek, ahududu, böğürtlen ve yaban mersini harmanı", fiyat: 210, resim: "orman-meyveli-frozen.jpg" },
+      { id: 310, ad: "Çarkıfelek Frozen", kategori: "frozen", aciklama: "Egzotik passion fruit aroması ve ferah buz dokusu", fiyat: 210, resim: "carkifelek-frozen.jpg" },
+      { id: 311, ad: "Limon Frozen", kategori: "frozen", aciklama: "Taze sıkılmış limon ferahlığı ve kar buz serinliği", fiyat: 210, resim: "limon-frozen.jpg" },
+
+      { id: 401, ad: "Nomâd Spesiyal (Milkshake)", kategori: "milkshake", ozel: true, aciklama: "", fiyat: 220, resim: "nomad-spesiyal-milkshake.jpg" },
+      { id: 402, ad: "Çilekli Milkshake", kategori: "milkshake", aciklama: "Soğuk süt, vanilyalı dondurma ve yoğun çilek püresi", fiyat: 220, resim: "cilekli-milkshake.jpg" },
+      { id: 403, ad: "Muzlu Milkshake", kategori: "milkshake", aciklama: "Taze muz, soğuk süt ve kremamsı dondurma kıvamı", fiyat: 220, resim: "muzlu-milkshake.jpg" },
+      { id: 404, ad: "Çikolatalı Milkshake", kategori: "milkshake", aciklama: "Belçika çikolatası sosu, soğuk süt ve yoğun dondurma", fiyat: 220, resim: "cikolatali-milkshake.jpg" },
+      { id: 405, ad: "Karamelli Milkshake", kategori: "milkshake", aciklama: "Altın karamel sosu, soğuk süt ve kadifemsi dondurma", fiyat: 220, resim: "karamelli-milkshake.jpg" },
+      { id: 406, ad: "Vanilyalı Milkshake", kategori: "milkshake", aciklama: "Madagaskar vanilyası, soğuk süt ve krema dokusu", fiyat: 220, resim: "vanilyali-milkshake.jpg" },
+
+      { id: 501, ad: "Nomâd Spesiyal (Kokteyl)", kategori: "kokteyl", ozel: true, aciklama: "", fiyat: 245, resim: "nomad-spesiyal-kokteyl.jpg" },
+      { id: 502, ad: "Ekşi Redbull Kokteyl", kategori: "kokteyl", aciklama: "Soğuk Redbull, taze narenciye ekşisi ve kristal buz", fiyat: 260, resim: "eksi-redbull-kokteyl.jpg" },
+      { id: 503, ad: "Tatlı Redbull Kokteyl", kategori: "kokteyl", aciklama: "Soğuk Redbull, kırmızı orman meyveleri ve tropikal şurup", fiyat: 260, resim: "tatli-redbull-kokteyl.jpg" },
+      { id: 504, ad: "Cool Lime", kategori: "kokteyl", aciklama: "Taze misket limonu, ferah nane yaprakları ve kristal buz", fiyat: 240, resim: "cool-lime.jpg" },
+      { id: 505, ad: "Berry Hibiscus", kategori: "kokteyl", aciklama: "Orman meyveleri özü, soğuk hibiscus demlemesi ve taze böğürtlen", fiyat: 240, resim: "berry-hibiscus.jpg" },
+      { id: 506, ad: "Açai Berry Sunset", kategori: "kokteyl", aciklama: "Çilek ve açai meyvesi özleriyle hazırlanan gün batımı kokteyli", fiyat: 240, resim: "acai-berry-sunset.jpg" },
+      { id: 507, ad: "Purple Mirage", kategori: "kokteyl", aciklama: "Turunç aroması ve mavi kelebek çiçeği özlü özel renk geçişli kokteyl", fiyat: 240, resim: "purple-mirage.jpg" },
+      { id: 508, ad: "Dragon Mango Sunset", kategori: "kokteyl", aciklama: "Ejder meyvesi ve tropikal mango meyvesi karışımı", fiyat: 240, resim: "dragon-mango-sunset.jpg" },
+      { id: 509, ad: "Pitaya Breeze", kategori: "kokteyl", aciklama: "Ejder meyvesi, olgun mango ve orman meyveleri ferahlığı", fiyat: 240, resim: "pitaya-breeze.jpg" },
+      { id: 510, ad: "Raspberry Velvet", kategori: "kokteyl", aciklama: "Taze ahududu ve açai meyvesinin kadifemsi buluşması", fiyat: 240, resim: "raspberry-velvet.jpg" },
+      { id: 511, ad: "Golden Sunset", kategori: "kokteyl", aciklama: "Taze portakal ve tropikal mango aromalı ferahlatıcı kokteyl", fiyat: 240, resim: "golden-sunset.jpg" },
+      { id: 512, ad: "Kuzukulağı Kokteyl", kategori: "kokteyl", aciklama: "Taze yeşil kuzukulağı yaprakları, limon ferahlığı ve soğuk servis", fiyat: 240, resim: "kuzukulagi-kokteyl.jpg" },
+
+      { id: 1001, ad: "Karavan Tost", kategori: "fastfood", aciklama: "Dana kavurma, dana sucuk, kaşar peyniri, tereyağlı kızarmış ekmek", fiyat: 350, resim: "karavan-tost.jpg" },
+      { id: 1002, ad: "Kavurmalı Tost", kategori: "fastfood", aciklama: "Dana kavurma, kaşar peyniri, tereyağlı kızarmış ekmek", fiyat: 300, resim: "kavurmali-tost.jpg" },
+      { id: 1003, ad: "Karışık Tost", kategori: "fastfood", aciklama: "Dana sucuk, kaşar peyniri, tereyağlı kızarmış ekmek", fiyat: 250, resim: "karisik-gurme-tost.jpg" },
+      { id: 1004, ad: "Sucuklu Tost", kategori: "fastfood", aciklama: "Dana sucuk, tereyağlı kızarmış ekmek", fiyat: 200, resim: "sucuklu-tost.jpg" },
+      { id: 1005, ad: "Kaşarlı Tost", kategori: "fastfood", aciklama: "Kaşar peyniri, tereyağlı kızarmış ekmek", fiyat: 200, resim: "kasarli-tost.jpg" },
+
+      { id: 701, ad: "Fuse Tea Çeşitleri", kategori: "mesrubat", aciklama: "Şeftali, limon veya mango aromalı soğuk çay (330 ml)", fiyat: 100, resim: "fuse-tea.jpg" },
+      { id: 702, ad: "Coca-Cola", kategori: "mesrubat", aciklama: "Soğuk kutu / cam şişe servis (330 ml)", fiyat: 100, resim: "coca-cola.jpg" },
+      { id: 703, ad: "Fanta", kategori: "mesrubat", aciklama: "Portakal aromalı soğuk gazlı içecek (330 ml)", fiyat: 100, resim: "fanta.jpg" },
+      { id: 704, ad: "Cappy Meyve Suyu", kategori: "mesrubat", aciklama: "Şeftali, vişne veya karışık meyve nektarı (330 ml)", fiyat: 100, resim: "cappy.jpg" },
+      { id: 705, ad: "Su", kategori: "mesrubat", aciklama: "Doğal kaynak suyu (500 ml)", fiyat: 25, resim: "su.jpg" },
+      { id: 706, ad: "Soda Çeşitleri", kategori: "mesrubat", aciklama: "Sade veya meyve aromalı doğal maden suyu", fiyat: 70, resim: "soda.jpg" },
+      { id: 707, ad: "Redbull Çeşitleri", kategori: "mesrubat", aciklama: "Klasik veya aromalı soğuk Redbull enerji içeceği", fiyat: 150, resim: "redbull.jpg" },
+      { id: 708, ad: "Limonata", kategori: "mesrubat", aciklama: "Taze sıkılmış limon, nane yaprakları ve buz ile günlük hazırlanır", fiyat: 170, resim: "limonata.jpg" },
+
+      { id: 801, ad: "Frambuazlı Cheesecake", kategori: "tatli", aciklama: "Kremamsı peynir dolgusu, bisküvi tabanı ve taze frambuaz sosu", fiyat: 250, resim: "frambuazli-cheesecake.jpg" },
+      { id: 802, ad: "Limonlu Cheesecake", kategori: "tatli", aciklama: "Ferah limon kreması soslu fırınlanmış klasik cheesecake", fiyat: 250, resim: "limonlu-cheesecake.jpg" },
+      { id: 803, ad: "Lotuslu Cheesecake", kategori: "tatli", aciklama: "Karamelize Lotus Biscoff kreması ve çıtır bisküvi parçacıklarıyla", fiyat: 250, resim: "lotuslu-cheesecake.jpg" },
+      { id: 804, ad: "Orman Meyveli Pasta", kategori: "tatli", aciklama: "Yumuşak pandispanya katları arasında pastacı kreması ve taze orman meyveleri", fiyat: 250, resim: "orman-meyveli-pasta.jpg" },
+      { id: 805, ad: "Mozaik Pasta", kategori: "tatli", aciklama: "Yoğun kakao, tereyağı ve kırık petibör bisküvili çikolatalı klasik dilim", fiyat: 250, resim: "mozaik-pasta.jpg" },
+      { id: 806, ad: "Mono Siyah Profiterollü Pasta", kategori: "tatli", aciklama: "Bitter çikolata ganaj kaplı, içi krema dolgulu profiterol toplarıyla", fiyat: 250, resim: "mono-siyah-profiterollu-pasta.jpg" },
+      { id: 807, ad: "Fıstık Rüyası Pasta", kategori: "tatli", aciklama: "Kavrulmuş Antep fıstığı kreması ve yumuşak yeşil fıstıklı kek katmanları", fiyat: 250, resim: "fistik-ruyasi-pasta.jpg" },
+      { id: 808, ad: "Sufle", kategori: "tatli", aciklama: "Sıcak fırından çıkan akışkan Belçika çikolatalı sufle", fiyat: 250, resim: "sufle.jpg" },
+      { id: 809, ad: "Waffle", kategori: "tatli", aciklama: "Çıtır Belçika waffle hamuru, eritilmiş çikolata, muz, çilek ve fındık parçacıkları", fiyat: 250, resim: "waffle.jpg" },
+
+      { id: 1101, ad: "Çekirdek", kategori: "kuruyemis", aciklama: "", fiyat: 150, resim: "cekirdek.jpg" },
+      { id: 1102, ad: "Karışık Çerez Tabağı", kategori: "kuruyemis", aciklama: "", fiyat: 350, resim: "karisik-cerez-tabagi.jpg" },
+      { id: 1103, ad: "Meyve Tabağı", kategori: "kuruyemis", aciklama: "", fiyat: 250, resim: "meyve-tabagi.jpg" },
+      { id: 1104, ad: "Patlamış Mısır", kategori: "kuruyemis", aciklama: "", fiyat: 100, resim: "patlamis-misir.jpg" },
+
+      { id: 1201, ad: "Kestane 100 gr", kategori: "kestane", aciklama: "", fiyat: 200, resim: "kestane-100gr.jpg" },
+      { id: 1202, ad: "Patates", kategori: "kestane", aciklama: "", fiyat: 150, resim: "patates.jpg" },
+
+      { id: 901, ad: "Pişmiş Şeftali Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 902, ad: "Mango Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 903, ad: "Çilek Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 904, ad: "Damla Sakızı Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 905, ad: "Üzüm Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 906, ad: "Vivident (Mentollü Sakız) Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 907, ad: "İzmir Romantik Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 908, ad: "Karpuz Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 909, ad: "Love 66 Nargile", kategori: "nargile", aciklama: "Karpuz, Kavun, Çilek, Maracuja, Mentol", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 910, ad: "Ananas Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 911, ad: "Dejavu Nargile", kategori: "nargile", aciklama: "Kavun, Karpuz, Vanilya, Mentol", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 912, ad: "Cappuccino Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 913, ad: "Nane Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 914, ad: "Portakal Krema Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 915, ad: "Moscow Nargile", kategori: "nargile", aciklama: "Muz, Orman Meyvesi, Mentol", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 916, ad: "Latte Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 917, ad: "Lady Killer Nargile", kategori: "nargile", aciklama: "Mango, Kavun, Çilek, Mentol", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 918, ad: "Kavun Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 919, ad: "Polombir Nargile", kategori: "nargile", aciklama: "Vanilyalı Dondurma Aroması", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 920, ad: "Anason Nargile", kategori: "nargile", aciklama: "", fiyat: 550, resim: "nargile2.jpg" },
+      { id: 921, ad: "Limon Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 922, ad: "Cola (Ice Kola) Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 923, ad: "Tiramisu Nargile", kategori: "nargile", aciklama: "", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 924, ad: "Marilyn Monroe Nargile", kategori: "nargile", aciklama: "Buz, Gül, Misket Limonu", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 925, ad: "Elma Başlıklı Nargile", kategori: "nargile", aciklama: "Meyve Başlıklı Özel Sunum", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 926, ad: "Muz Kivi Başlıklı Nargile", kategori: "nargile", aciklama: "Meyve Başlıklı Özel Sunum", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 927, ad: "Böğürtlen Başlıklı Nargile", kategori: "nargile", aciklama: "Meyve Başlıklı Özel Sunum", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 928, ad: "Nar Başlıklı Nargile", kategori: "nargile", aciklama: "Meyve Başlıklı Özel Sunum", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 929, ad: "Yaban Mersini Başlıklı Nargile", kategori: "nargile", aciklama: "Meyve Başlıklı Özel Sunum", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 930, ad: "Nane Limon Başlıklı Nargile", kategori: "nargile", aciklama: "Meyve Başlıklı Özel Sunum", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 931, ad: "Mandalina Başlıklı Nargile", kategori: "nargile", aciklama: "Meyve Başlıklı Özel Sunum", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 932, ad: "Çarkıfelek Meyvesi Başlıklı Nargile", kategori: "nargile", aciklama: "Meyve Başlıklı Özel Sunum", fiyat: 450, resim: "nargile2.jpg" },
+      { id: 933, ad: "Lüle Değişimi", kategori: "nargile", aciklama: "Nargileniz için taze lüle değişimi", fiyat: 300, resim: "nargile2.jpg" }
+    ];
+
+    const SEKER_SECENEKLERI = ["Sade", "Az Şekerli", "Orta Şekerli", "Çok Şekerli"];
+    let bekleyenKahveId = null;
+    let secilenModalSeker = null;
+
+    let ozelKahveSecim = {
+      baz: { ad: "Latte Bazı", fiyat: 200 },
+      sicaklik: { ad: "Sıcak", fiyat: 0 },
+      sut: { ad: "Tam Yağlı Süt", fiyat: 0 },
+      surup: { ad: "Şurupsuz", fiyat: 0 },
+      ekstra: { ad: "Standart Shot", fiyat: 0 }
+    };
+
+    let sepet = {};
+    let ozelKahveSepeti = [];
+    let aktifKategori = 'kategoriler';
+
+    function kahveMi(u) {
+      return u && (u.kategori === 'sicak' || u.kategori === 'soguk' || u.kategori === 'osmanli_kahve');
+    }
+
+    async function canliMuzikIstegiGonder(e) {
+      e.preventDefault();
+      if (!isMasaModu) return;
+      const inputEl = document.getElementById('muzik-istek-input');
+      const sarki = (inputEl.value || '').trim();
+      if (!sarki) return;
+
+      const saatStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      const zamanDamgasi = Date.now();
+
+      try {
+        const res = await fetch(`${FIREBASE_URL}/canli_muzik_istekleri.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            masaNo: String(masaNo),
+            sarki: sarki,
+            saat: saatStr,
+            zamanDamgasi: zamanDamgasi
+          })
+        });
+        const created = await res.json();
+        if (created && created.name) {
+          aktifMuzikIstekId = created.name;
+          aktifMuzikSarkiAdi = sarki;
+          sessionStorage.setItem(`nomad_muzik_istek_${masaNo}`, aktifMuzikIstekId);
+          sessionStorage.setItem(`nomad_muzik_sarki_${masaNo}`, aktifMuzikSarkiAdi);
+        }
+        inputEl.value = '';
+        bildirimGoster("İstek parçanız sıraya eklendi!", "🎵");
+        await canliMuzikSiramiGuncelle();
+      } catch (err) {
+        bildirimGoster("İstek gönderilemedi, tekrar deneyin.", "⚠️");
+      }
+    }
+
+    async function canliMuzikSiramiGuncelle() {
+      const box = document.getElementById('music-queue-status');
+      if (!isMasaModu || !aktifMuzikIstekId) {
+        if (box) box.style.display = 'none';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${FIREBASE_URL}/canli_muzik_istekleri.json?t=${Date.now()}`);
+        const data = await res.json();
+        if (!data || !data[aktifMuzikIstekId]) {
+          box.style.display = 'block';
+          document.getElementById('music-queue-rank').innerText = "Çalındı / Tamamlandı";
+          document.getElementById('music-queue-song').innerText = aktifMuzikSarkiAdi || "İstek Parçanız";
+          document.getElementById('music-queue-desc').innerText = "Parçanız listeden kaldırıldı. Yeni istek gönderebilirsiniz.";
+          return;
+        }
+
+        const siraliListe = Object.entries(data).sort((a, b) => {
+          const zA = Number(a[1]?.zamanDamgasi || 0);
+          const zB = Number(b[1]?.zamanDamgasi || 0);
+          return zA - zB;
+        });
+
+        const index = siraliListe.findIndex(([key]) => key === aktifMuzikIstekId);
+        box.style.display = 'block';
+        if (index !== -1) {
+          const siraNo = index + 1;
+          document.getElementById('music-queue-rank').innerText = `${siraNo}. Sırada`;
+          document.getElementById('music-queue-song').innerText = data[aktifMuzikIstekId].sarki || aktifMuzikSarkiAdi;
+          document.getElementById('music-queue-desc').innerText = siraNo === 1
+            ? "Sıradaki parça sizin isteğiniz!"
+            : `Önünüzde ${siraNo - 1} parça bulunuyor.`;
+        }
+      } catch (err) {}
+    }
+
+    function sugarModalAc(urunId) {
+      const u = urunler.find(item => item.id === urunId);
+      if (!u) return;
+      bekleyenKahveId = urunId;
+      secilenModalSeker = null;
+      document.getElementById('sugar-modal-title').innerText = `${u.ad} • Şeker Seç`;
+      document.getElementById('sugar-err-msg').style.display = 'none';
+      SEKER_SECENEKLERI.forEach((_, idx) => {
+        document.getElementById(`sugar-opt-${idx}`)?.classList.remove('selected');
+      });
+      document.getElementById('modal-sugar-select').style.display = 'flex';
+    }
+
+    function sugarModalKapat() {
+      bekleyenKahveId = null;
+      secilenModalSeker = null;
+      document.getElementById('sugar-err-msg').style.display = 'none';
+      document.getElementById('modal-sugar-select').style.display = 'none';
+    }
+
+    function sugarSecenekIsaretle(seker) {
+      secilenModalSeker = seker;
+      document.getElementById('sugar-err-msg').style.display = 'none';
+      SEKER_SECENEKLERI.forEach((sk, idx) => {
+        const btn = document.getElementById(`sugar-opt-${idx}`);
+        if (btn) btn.classList.toggle('selected', sk === seker);
+      });
+    }
+
+    function sugarOnaylaVeSepeteEkle() {
+      if (!bekleyenKahveId) return;
+      if (!secilenModalSeker) {
+        document.getElementById('sugar-err-msg').style.display = 'block';
+        return;
+      }
+      const key = `${bekleyenKahveId}__${secilenModalSeker}`;
+      sugarModalKapat();
+      adetGuncelle(key, 1);
+    }
+
+    function bildirimGoster(mesaj, ikon = "✓") {
+      const box = document.getElementById('toast-notify');
+      document.getElementById('toast-icon').innerText = ikon;
+      document.getElementById('toast-msg').innerText = mesaj;
+      box.classList.add('show');
+      setTimeout(() => box.classList.remove('show'), 2200);
+    }
+
+    function bildirimCubuguKontrol() {
+      const bar = document.getElementById('notif-perm-bar');
+      if (!isMasaModu || !('Notification' in window)) {
+        bar.style.display = 'none';
+        return;
+      }
+      bar.style.display = Notification.permission === 'default' ? 'flex' : 'none';
+    }
+
+    function bildirimIzniIste() {
+      if ('Notification' in window) {
+        Notification.requestPermission().then(() => bildirimCubuguKontrol());
+      }
+    }
+
+    function kilitEkraninaBildirimGonder() {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification("Nomâd Karavan Coffee ☕", {
+            body: `Masa ${masaNo} siparişiniz hazır! Afiyet olsun.`
+          });
+        } catch (e) {}
+      }
+    }
+
+    function wifiModalAc() {
+      document.getElementById('wifi-ssid-text').innerText = WIFI_AG_ADI;
+      document.getElementById('wifi-pass-text').innerText = WIFI_SIFRESI;
+      document.getElementById('modal-wifi').style.display = 'flex';
+    }
+
+    function wifiSifreKopyala() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(WIFI_SIFRESI).catch(() => {});
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = WIFI_SIFRESI;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(tmp);
+      }
+      bildirimGoster("Wi-Fi Şifresi Kopyalandı!", "📶");
+    }
+
+    function garsonCagir() {
+      if (!isMasaModu) return;
+      const saatStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      fetch(`${FIREBASE_URL}/garson_cagrilari.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ masaNo: String(masaNo), tur: "Garson", saat: saatStr, zamanDamgasi: Date.now() })
+      }).catch(() => {});
+      bildirimGoster("Garson çağrınız iletildi!", "🔔");
+    }
+
+    function nargileSefiModalAc() {
+      if (!isMasaModu) return;
+      document.getElementById('modal-nargile-sef').style.display = 'flex';
+    }
+
+    function nargileSefiCagir(secenek) {
+      if (!isMasaModu) return;
+      modalKapat('modal-nargile-sef');
+      const saatStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      fetch(`${FIREBASE_URL}/garson_cagrilari.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ masaNo: String(masaNo), tur: "Nargile Şefi", detay: secenek, saat: saatStr, zamanDamgasi: Date.now() })
+      }).catch(() => {});
+      bildirimGoster(`Nargile şefine iletildi: ${secenek}`, "💨");
+    }
+
+    function haritayiAc() {
+      window.open("https://maps.google.com/?q=Nomad+Karavan+Coffee+Tatvan", "_blank");
+    }
+
+    function taksiModalAc() {
+      document.getElementById('modal-taxi').style.display = 'flex';
+    }
+
+    function rezHizliSec(tip) {
+      const tarihEl = document.getElementById('rez-tarih');
+      const saatEl = document.getElementById('rez-saat');
+      const bugun = new Date();
+      const isoBugun = `${bugun.getFullYear()}-${String(bugun.getMonth() + 1).padStart(2, '0')}-${String(bugun.getDate()).padStart(2, '0')}`;
+
+      if (tip === 'bugun') {
+        tarihEl.value = isoBugun;
+      } else if (tip === 'yarin') {
+        const yarin = new Date(bugun.getTime() + 86400000);
+        tarihEl.value = `${yarin.getFullYear()}-${String(yarin.getMonth() + 1).padStart(2, '0')}-${String(yarin.getDate()).padStart(2, '0')}`;
+      } else if (tip === 'buaksam') {
+        tarihEl.value = isoBugun;
+        saatEl.value = "20:30";
+      }
+    }
+
+    function rezTurSec(tur) {
+      seciliRezTuru = tur;
+      document.querySelectorAll('.rez-type-btn').forEach(b => b.classList.remove('selected'));
+      if (tur === 'Ateş Başı') document.getElementById('rez-opt-ates')?.classList.add('selected');
+      else if (tur === 'Masa Rezervasyonu') document.getElementById('rez-opt-masa')?.classList.add('selected');
+      else document.getElementById('rez-opt-muzik')?.classList.add('selected');
+    }
+
+    function telefonHataTemizle() {
+      document.getElementById('rez-tel')?.classList.remove('input-error');
+      const err = document.getElementById('rez-tel-error');
+      if (err) err.style.display = 'none';
+    }
+
+    async function rezervasyonGonder(e) {
+      e.preventDefault();
+      const ad = document.getElementById('rez-ad').value.trim();
+      const tel = document.getElementById('rez-tel').value.trim();
+      const tarih = document.getElementById('rez-tarih').value;
+      const saat = document.getElementById('rez-saat').value;
+      const kisi = document.getElementById('rez-kisi').value;
+      const istek = document.getElementById('rez-istek').value.trim() || "-";
+
+      if (!tel || tel.replace(/\D/g, '').length < 10) {
+        document.getElementById('rez-tel').classList.add('input-error');
+        document.getElementById('rez-tel-error').style.display = 'block';
+        return;
+      }
+
+      try {
+        await fetch(`${FIREBASE_URL}/rezervasyonlar.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ad: ad || "Misafir", tel, tur: seciliRezTuru, tarih, saat, kisi, not: istek, zamanDamgasi: Date.now() })
+        });
+      } catch (err) {}
+
+      document.getElementById('modal-icon').innerText = "📅";
+      document.getElementById('modal-title').innerText = "Rezervasyonunuz Alındı!";
+      document.getElementById('modal-desc').innerText = `${seciliRezTuru} için ${tarih} saat ${saat} kayıt oluşturuldu.`;
+      document.getElementById('modal-success').style.display = 'flex';
+      e.target.reset();
+      rezHizliSec('bugun');
+    }
+
+    async function mailGonder(e) {
+      e.preventDefault();
+      const ad = document.getElementById('fb-ad').value.trim();
+      const mesaj = document.getElementById('fb-mesaj').value.trim();
+      if (!ad || !mesaj) return;
+      try {
+        await fetch(`${FIREBASE_URL}/geri_bildirimler.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ad, mesaj, zamanDamgasi: Date.now() })
+        });
+      } catch (err) {}
+      document.getElementById('modal-icon').innerText = "✉️";
+      document.getElementById('modal-title').innerText = "Teşekkür Ederiz!";
+      document.getElementById('modal-desc').innerText = "Görüş ve öneriniz ekibimize iletildi.";
+      document.getElementById('modal-success').style.display = 'flex';
+      e.target.reset();
+    }
+
+    function navigasyon(sayfaAdi, kategori = 'kategoriler') {
+      document.querySelectorAll('.view-page').forEach(p => p.classList.remove('active'));
+      if (sayfaAdi === 'menu') {
+        document.getElementById('view-menu').classList.add('active');
+        if (kategori === 'kategoriler') {
+          kategorileriGoster();
+        } else {
+          tabSec(kategori);
+        }
+      } else {
+        document.getElementById('view-home').classList.add('active');
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function kategorileriGoster() {
+      aktifKategori = 'kategoriler';
+      const aramaInput = document.getElementById('menu-search-input');
+      if (aramaInput) aramaInput.value = '';
+      document.getElementById('category-squares-container').style.display = 'grid';
+      document.getElementById('products-list').style.display = 'none';
+      document.getElementById('menu-tabs-bar').style.display = 'none';
+      document.getElementById('btn-kategorilere-don').style.display = 'none';
+      kareKategorileriCiz();
+      window.scrollTo(0, 0);
+    }
+
+    function kareKategorileriCiz() {
+      const grid = document.getElementById('category-squares-container');
+      grid.innerHTML = "";
+
+      kategoriKartlari.forEach(kat => {
+        let adetYazi = "";
+        if (kat.id === "hepsi") {
+          adetYazi = `${urunler.length} Çeşit`;
+        } else if (kat.id === "tasarla") {
+          adetYazi = "Kendi Reçeteni Oluştur";
+        } else {
+          const sayi = urunler.filter(u => u.kategori === kat.id).length;
+          adetYazi = `${sayi} Çeşit`;
+        }
+
+        const card = document.createElement('div');
+        card.className = "cat-square-card";
+        card.onclick = () => tabSec(kat.id);
+        card.innerHTML = `
+          <img src="${kat.resim}" alt="${kat.ad}" loading="lazy" onerror="resimYuklenemedi(this, '${kat.ikon}')">
+          <div class="cat-square-overlay">
+            <div style="font-size:1.6rem; margin-bottom:4px;">${kat.ikon}</div>
+            <div class="cat-square-title">${kat.ad}</div>
+            <div class="cat-square-count">${adetYazi}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function tabSec(kat) {
+      aktifKategori = kat;
+      const aramaInput = document.getElementById('menu-search-input');
+      if (aramaInput) aramaInput.value = '';
+      document.getElementById('category-squares-container').style.display = 'none';
+      document.getElementById('products-list').style.display = 'flex';
+      document.getElementById('menu-tabs-bar').style.display = 'flex';
+      document.getElementById('btn-kategorilere-don').style.display = 'inline-block';
+
+      document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+      const seciliTab = document.getElementById(`tab-${kat}`);
+      if (seciliTab) {
+        seciliTab.classList.add('active');
+      }
+      menuyuCiz();
+      window.scrollTo(0, 0);
+    }
+
+    function menuAraDegisti() {
+      const q = (document.getElementById('menu-search-input')?.value || '').trim().toLowerCase();
+      if (!q) {
+        if (aktifKategori === 'kategoriler') {
+          kategorileriGoster();
+        } else {
+          menuyuCiz();
+        }
+        return;
+      }
+      document.getElementById('category-squares-container').style.display = 'none';
+      document.getElementById('products-list').style.display = 'flex';
+      document.getElementById('menu-tabs-bar').style.display = 'flex';
+      document.getElementById('btn-kategorilere-don').style.display = 'inline-block';
+      menuyuCiz(q);
+    }
+
+    function craftSec(grup, ad, fiyat) {
+      ozelKahveSecim[grup] = { ad, fiyat };
+      menuyuCiz();
+    }
+
+    function ozelKahveyiSepeteEkle() {
+      if (!isMasaModu) return;
+      const toplamFiyat = ozelKahveSecim.baz.fiyat + ozelKahveSecim.sicaklik.fiyat + ozelKahveSecim.sut.fiyat + ozelKahveSecim.surup.fiyat + ozelKahveSecim.ekstra.fiyat;
+      const recete = `${ozelKahveSecim.sicaklik.ad} • ${ozelKahveSecim.sut.ad} • ${ozelKahveSecim.surup.ad} • ${ozelKahveSecim.ekstra.ad}`;
+
+      ozelKahveSepeti.push({
+        ad: `Özel Tasarım: ${ozelKahveSecim.baz.ad}`,
+        detay: recete,
+        adet: 1,
+        birimFiyat: toplamFiyat,
+        tutar: toplamFiyat,
+        yeni: true
+      });
+
+      sepetBariniHesapla();
+      bildirimGoster("Özel kahveniz sepete eklendi!", "✨");
+    }
+
+    function resimYuklenemedi(imgEl, ikon) {
+      const fallback = document.createElement('div');
+      fallback.className = 'product-thumb-fallback';
+      fallback.innerHTML = `<div>${ikon}</div>`;
+      imgEl.replaceWith(fallback);
+    }
+
+    function menuyuCiz(aramaMetni = '') {
+      const container = document.getElementById('products-list');
+      container.innerHTML = "";
+
+      if (aramaMetni) {
+        const eslesenler = urunler.filter(u =>
+          u.ad.toLowerCase().includes(aramaMetni) ||
+          (u.aciklama && u.aciklama.toLowerCase().includes(aramaMetni))
+        );
+        if (eslesenler.length === 0) {
+          container.innerHTML = `<div style="text-align:center; color:var(--slate-muted); padding:24px; font-size:0.86rem;">Aramanızla eşleşen ürün bulunamadı.</div>`;
+          return;
+        }
+        eslesenler.forEach(u => urunKartiEkle(container, u));
+        return;
+      }
+
+      if (aktifKategori === 'nargile' && isMasaModu) {
+        const sefBtn = document.createElement('div');
+        sefBtn.innerHTML = `
+          <button class="btn-primary-action" style="width:100%; margin-bottom:14px; background:linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow:0 6px 20px rgba(16, 185, 129, 0.35);" onclick="nargileSefiModalAc()">
+            <span style="font-size:1.3rem;">💨</span>
+            <span>Nargile Şefini Çağır (Köz / Destek)</span>
+          </button>
+        `;
+        container.appendChild(sefBtn);
+      }
+
+      if (aktifKategori === 'tasarla') {
+        const toplamFiyat = ozelKahveSecim.baz.fiyat + ozelKahveSecim.sicaklik.fiyat + ozelKahveSecim.sut.fiyat + ozelKahveSecim.surup.fiyat + ozelKahveSecim.ekstra.fiyat;
+        const bazlar = [
+          { ad: "Latte Bazı", fiyat: 200 }, { ad: "Americano Bazı", fiyat: 190 },
+          { ad: "Flat White Bazı", fiyat: 210 }, { ad: "Filtre Kahve Bazı", fiyat: 170 }
+        ];
+        const sicakliklar = [{ ad: "Sıcak", fiyat: 0 }, { ad: "Buzlu (Iced)", fiyat: 0 }];
+        const sutler = [
+          { ad: "Tam Yağlı Süt", fiyat: 0 }, { ad: "Laktozsuz Süt", fiyat: 15 },
+          { ad: "Yulaf Sütü", fiyat: 30 }, { ad: "Badem Sütü", fiyat: 30 }, { ad: "Sütsüz (Sade)", fiyat: 0 }
+        ];
+        const suruplar = [
+          { ad: "Şurupsuz", fiyat: 0 }, { ad: "Karamel Şurubu", fiyat: 25 },
+          { ad: "Toffee Nut Şurubu", fiyat: 25 }, { ad: "Fındık Şurubu", fiyat: 25 },
+          { ad: "Cookie Şurubu", fiyat: 25 }, { ad: "Beyaz Çikolata", fiyat: 25 }
+        ];
+        const ekstralar = [{ ad: "Standart Shot", fiyat: 0 }, { ad: "+1 Ekstra Espresso", fiyat: 20 }];
+
+        const grupHtml = (baslik, grupAdi, liste) => `
+          <div>
+            <div class="craft-group-title">${baslik}</div>
+            <div class="craft-options-grid">
+              ${liste.map(item => `
+                <div class="craft-chip ${ozelKahveSecim[grupAdi].ad === item.ad ? 'selected' : ''}" onclick="craftSec('${grupAdi}', '${item.ad}', ${item.fiyat})">
+                  <span>${item.ad}</span>
+                  <span class="c-price">${item.fiyat > 0 ? '+' + item.fiyat + ' ₺' : ''}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        const aksiyonAlani = isMasaModu
+          ? `<button class="btn-primary-action btn-rez-submit" style="width:100%;" onclick="ozelKahveyiSepeteEkle()"><span>Özel Kahveyi Sepete Ekle — ${toplamFiyat} ₺</span></button>`
+          : `<div style="text-align:center; padding:10px; border-radius:12px; background:rgba(16,185,129,0.16); border:1px solid #10b981; color:#a7f3d0; font-size:0.84rem; font-weight:800;">Tahmini Tutar: ${toplamFiyat} ₺ (Sipariş için masadaki QR kodu okutunuz)</div>`;
+
+        container.innerHTML = `
+          <div class="craft-studio">
+            <div>
+              <h3 style="font-size:1.1rem; font-weight:900; color:#ffffff; margin-bottom:4px;">✨ Kendi Kahveni Tasarla</h3>
+              <p style="font-size:0.76rem; color:var(--slate-muted);">Kendi kahve reçeteni oluştur ve fiyatını anında gör.</p>
+            </div>
+            ${grupHtml("1. Kahve Bazını Seç", "baz", bazlar)}
+            ${grupHtml("2. Servis Sıcaklığı", "sicaklik", sicakliklar)}
+            ${grupHtml("3. Süt Tercihi", "sut", sutler)}
+            ${grupHtml("4. Aroma & Şurup", "surup", suruplar)}
+            ${grupHtml("5. Kahve Yoğunluğu", "ekstra", ekstralar)}
+            <div class="craft-summary-box">
+              <div style="font-size:0.76rem; color:var(--fire-amber); font-weight:800; margin-bottom:4px;">SEÇİLEN REÇETE:</div>
+              <div style="font-size:0.86rem; font-weight:800; color:#ffffff; margin-bottom:12px;">${ozelKahveSecim.baz.ad} (${ozelKahveSecim.sicaklik.ad}) • ${ozelKahveSecim.sut.ad} • ${ozelKahveSecim.surup.ad} • ${ozelKahveSecim.ekstra.ad}</div>
+              ${aksiyonAlani}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const liste = aktifKategori === 'hepsi' ? urunler : urunler.filter(u => u.kategori === aktifKategori);
+      let sonKategori = "";
+
+      liste.forEach(u => {
+        if (aktifKategori === 'hepsi' && u.kategori !== sonKategori) {
+          sonKategori = u.kategori;
+          const baslikEl = document.createElement('div');
+          baslikEl.className = "category-divider-heading";
+          baslikEl.innerText = kategoriBasliklari[u.kategori] || u.kategori;
+          container.appendChild(baslikEl);
+        }
+        urunKartiEkle(container, u);
+      });
+    }
+
+    function urunKartiEkle(container, u) {
+      const tukendi = stokDurumu[String(u.id)] === true;
+      const isKahve = kahveMi(u);
+      const urunSepetAdeti = Object.keys(sepet).reduce((acc, k) => {
+        if (k === String(u.id) || k.startsWith(`${u.id}__`)) return acc + (sepet[k] || 0);
+        return acc;
+      }, 0);
+      const card = document.createElement('div');
+
+      card.className = `product-card ${u.ozel ? 'special-card' : ''} ${tukendi ? 'out-of-stock' : ''}`;
+      const ikon = kategoriIkonlari[u.kategori] || "☕";
+
+      const artiTiklama = isKahve ? `sugarModalAc(${u.id})` : `adetGuncelle('${u.id}', 1)`;
+      const eksiTiklama = isKahve ? `kahveSonSepetAzalt(${u.id})` : `adetGuncelle('${u.id}', -1)`;
+
+      const sagKontrol = isMasaModu
+        ? `<div class="qty-box">
+            ${urunSepetAdeti > 0 ? `<button class="qty-btn" onclick="${eksiTiklama}">−</button>` : ''}
+            ${urunSepetAdeti > 0 ? `<span class="qty-num">${urunSepetAdeti}</span>` : ''}
+            <button class="qty-btn plus" onclick="${artiTiklama}">+</button>
+           </div>`
+        : `<span class="visitor-qr-note">Menü Fiyatı</span>`;
+
+      card.innerHTML = `
+        ${tukendi ? `<div class="out-of-stock-badge">TÜKENDİ</div>` : ''}
+        <img class="product-thumb" src="${u.resim}" alt="${u.ad}" loading="lazy" onerror="resimYuklenemedi(this, '${ikon}')">
+        <div class="product-content">
+          <div>
+            <div class="prod-title">${u.ad}</div>
+            ${u.aciklama ? `<div class="prod-desc">${u.aciklama}</div>` : ''}
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price">${u.fiyat} ₺</span>
+            ${!tukendi ? sagKontrol : ''}
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    }
+
+    function kahveSonSepetAzalt(urunId) {
+      const eslesenAnahtarlar = Object.keys(sepet).filter(k => k.startsWith(`${urunId}__`));
+      if (eslesenAnahtarlar.length === 0) return;
+      const sonAnahtar = eslesenAnahtarlar[eslesenAnahtarlar.length - 1];
+      adetGuncelle(sonAnahtar, -1);
+    }
+
+    function adetGuncelle(anahtar, delta) {
+      if (!isMasaModu) return;
+      const keyStr = String(anahtar);
+      const yeni = (sepet[keyStr] || 0) + delta;
+      if (yeni <= 0) delete sepet[keyStr];
+      else sepet[keyStr] = yeni;
+      menuyuCiz(document.getElementById('menu-search-input')?.value.trim().toLowerCase() || '');
+      sepetBariniHesapla();
+    }
+
+    function sepetKaleminiCoz(anahtar) {
+      const str = String(anahtar);
+      const parcalar = str.split('__');
+      const u = urunler.find(item => String(item.id) === parcalar[0]);
+      if (!u) return null;
+      return {
+        urun: u,
+        seker: parcalar[1] || ""
+      };
+    }
+
+    function sepetBariniHesapla() {
+      if (!isMasaModu) return;
+      let toplamAdet = 0; let toplamTutar = 0;
+      for (let anahtar in sepet) {
+        const cozum = sepetKaleminiCoz(anahtar);
+        if (cozum) { toplamAdet += sepet[anahtar]; toplamTutar += sepet[anahtar] * cozum.urun.fiyat; }
+      }
+      ozelKahveSepeti.forEach(ok => { toplamAdet += ok.adet; toplamTutar += ok.tutar; });
+
+      const bar = document.getElementById('cart-floating-bar');
+      if (toplamAdet > 0) {
+        document.getElementById('cart-items-count').innerText = `${toplamAdet} Kalem Ürün`;
+        document.getElementById('cart-total-price').innerText = `${toplamTutar} ₺`;
+        bar.classList.add('active');
+      } else {
+        bar.classList.remove('active');
+      }
+    }
+
+    function sepetKalemSil(anahtar) {
+      if (!isMasaModu) return;
+      delete sepet[String(anahtar)];
+      menuyuCiz(document.getElementById('menu-search-input')?.value.trim().toLowerCase() || '');
+      sepetBariniHesapla();
+      sepetOzetiYenileVeyaKapat();
+    }
+
+    function ozelSepetAdetDegistir(idx, delta) {
+      if (!isMasaModu || !ozelKahveSepeti[idx]) return;
+      const yeniAdet = ozelKahveSepeti[idx].adet + delta;
+      if (yeniAdet <= 0) {
+        ozelKahveSepeti.splice(idx, 1);
+      } else {
+        ozelKahveSepeti[idx].adet = yeniAdet;
+        ozelKahveSepeti[idx].tutar = yeniAdet * ozelKahveSepeti[idx].birimFiyat;
+      }
+      sepetBariniHesapla();
+      sepetOzetiYenileVeyaKapat();
+    }
+
+    function ozelSepetKalemSil(idx) {
+      if (!isMasaModu || !ozelKahveSepeti[idx]) return;
+      ozelKahveSepeti.splice(idx, 1);
+      sepetBariniHesapla();
+      sepetOzetiYenileVeyaKapat();
+    }
+
+    function sepetiTamamenTemizle() {
+      if (!isMasaModu) return;
+      sepet = {};
+      ozelKahveSepeti = [];
+      menuyuCiz(document.getElementById('menu-search-input')?.value.trim().toLowerCase() || '');
+      sepetBariniHesapla();
+      modalKapat('modal-cart-summary');
+      bildirimGoster("Sepet temizlendi", "🗑");
+    }
+
+    function sepetOzetiYenileVeyaKapat() {
+      let kalan = ozelKahveSepeti.length;
+      for (let k in sepet) {
+        if ((sepet[k] || 0) > 0) kalan++;
+      }
+      if (kalan === 0) {
+        modalKapat('modal-cart-summary');
+      } else {
+        sepetOzetiniAc();
+      }
+    }
+
+    function sepetOzetiniAc() {
+      if (!isMasaModu) return;
+      const mevcutNotlar = {};
+      document.querySelectorAll('.cart-note-input').forEach(inp => {
+        mevcutNotlar[inp.id] = inp.value;
+      });
+
+      const listContainer = document.getElementById('cart-summary-items');
+      listContainer.innerHTML = "";
+
+      for (let anahtar in sepet) {
+        const cozum = sepetKaleminiCoz(anahtar);
+        if (cozum) {
+          const u = cozum.urun;
+          const safeId = encodeURIComponent(anahtar);
+          const noteId = `note-standart-${safeId}`;
+          const oncekiNot = mevcutNotlar[noteId] || "";
+          listContainer.innerHTML += `
+            <div class="cart-summary-item" data-type="standart" data-key="${anahtar}" data-adet="${sepet[anahtar]}">
+              <div class="cart-summary-item-top">
+                <span class="cart-summary-name">${u.ad}</span>
+                <div class="cart-summary-right">
+                  <span class="cart-summary-price">${u.fiyat * sepet[anahtar]} ₺</span>
+                  <div class="cart-mini-qty">
+                    <button type="button" class="cart-mini-btn" onclick="adetGuncelle('${anahtar}', -1); sepetOzetiYenileVeyaKapat();">−</button>
+                    <span class="cart-mini-num">${sepet[anahtar]}</span>
+                    <button type="button" class="cart-mini-btn plus" onclick="adetGuncelle('${anahtar}', 1); sepetOzetiniAc();">+</button>
+                  </div>
+                  <button type="button" class="cart-mini-del" onclick="sepetKalemSil('${anahtar}')">✕</button>
+                </div>
+              </div>
+              ${cozum.seker ? `<div style="font-size:0.72rem; color:var(--fire-amber); font-weight:800; margin-bottom:4px;">Şeker: ${cozum.seker}</div>` : ''}
+              <input type="text" class="cart-note-input" id="${noteId}" value="${oncekiNot.replace(/"/g, '&quot;')}" placeholder="${u.ad} için özel istek...">
+            </div>
+          `;
+        }
+      }
+
+      ozelKahveSepeti.forEach((ok, idx) => {
+        const noteId = `note-ozel-${idx}`;
+        const oncekiNot = mevcutNotlar[noteId] || "";
+        listContainer.innerHTML += `
+          <div class="cart-summary-item" data-type="ozel" data-idx="${idx}">
+            <div class="cart-summary-item-top">
+              <span class="cart-summary-name">${ok.ad}</span>
+              <div class="cart-summary-right">
+                <span class="cart-summary-price">${ok.tutar} ₺</span>
+                <div class="cart-mini-qty">
+                  <button type="button" class="cart-mini-btn" onclick="ozelSepetAdetDegistir(${idx}, -1)">−</button>
+                  <span class="cart-mini-num">${ok.adet}</span>
+                  <button type="button" class="cart-mini-btn plus" onclick="ozelSepetAdetDegistir(${idx}, 1)">+</button>
+                </div>
+                <button type="button" class="cart-mini-del" onclick="ozelSepetKalemSil(${idx})">✕</button>
+              </div>
+            </div>
+            <div style="font-size:0.7rem; color:#10b981; margin-bottom:4px;">${ok.detay}</div>
+            <input type="text" class="cart-note-input" id="${noteId}" value="${oncekiNot.replace(/"/g, '&quot;')}" placeholder="Ekstra notunuz...">
+          </div>
+        `;
+      });
+
+      document.getElementById('modal-cart-summary').style.display = 'flex';
+    }
+
+    async function siparisiGonder() {
+      if (!isMasaModu) return;
+      document.getElementById('modal-cart-summary').style.display = 'none';
+
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(() => bildirimCubuguKontrol());
+      }
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!clientAudioCtx) clientAudioCtx = new AudioContextClass();
+        if (clientAudioCtx.state === 'suspended') clientAudioCtx.resume();
+      } catch (e) {}
+
+      const kapandi = await masaDurumunuKontrolEt();
+      if (kapandi) return;
+
+      const siparisDetay = [];
+      let genelToplam = 0; let toplamKalem = 0;
+
+      for (let anahtar in sepet) {
+        const cozum = sepetKaleminiCoz(anahtar);
+        if (cozum) {
+          const u = cozum.urun;
+          const noteEl = document.getElementById(`note-standart-${encodeURIComponent(anahtar)}`);
+          const musteriNotu = noteEl && noteEl.value.trim() !== "" ? `Not: ${noteEl.value.trim()}` : "";
+          const detaySatirlari = [];
+          if (cozum.seker) detaySatirlari.push(`Şeker: ${cozum.seker}`);
+          if (musteriNotu) detaySatirlari.push(musteriNotu);
+          const birlesikDetay = detaySatirlari.join(" | ");
+
+          siparisDetay.push({
+            ad: u.ad,
+            detay: birlesikDetay,
+            adet: sepet[anahtar],
+            birimFiyat: u.fiyat,
+            tutar: u.fiyat * sepet[anahtar],
+            yeni: true
+          });
+          genelToplam += u.fiyat * sepet[anahtar];
+          toplamKalem += sepet[anahtar];
+        }
+      }
+
+      ozelKahveSepeti.forEach((ok, idx) => {
+        const noteEl = document.getElementById(`note-ozel-${idx}`);
+        const musteriNotu = noteEl && noteEl.value.trim() !== "" ? ` | Not: ${noteEl.value.trim()}` : "";
+
+        siparisDetay.push({ ...ok, detay: ok.detay + musteriNotu, yeni: true });
+        genelToplam += ok.tutar;
+        toplamKalem += ok.adet;
+      });
+
+      const saatStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      const simdi = Date.now();
+
+      try {
+        const res = await fetch(`${FIREBASE_URL}/masalar/${masaNo}.json`);
+        let mevcutMasa = await res.json();
+        if (!mevcutMasa || !mevcutMasa.urunler) mevcutMasa = { urunler: [], toplamTutar: 0, saat: saatStr };
+
+        mevcutMasa.urunler.push(...siparisDetay);
+        mevcutMasa.toplamTutar += genelToplam;
+        mevcutMasa.saat = saatStr;
+        mevcutMasa.sonGuncelleme = simdi;
+        mevcutMasa.okunmamis = true;
+        mevcutMasa.durum = 'iletildi';
+
+        await fetch(`${FIREBASE_URL}/masalar/${masaNo}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mevcutMasa)
+        });
+
+        await fetch(`${FIREBASE_URL}/siparis_bildirimleri.json`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ masaNo: String(masaNo), kalemSayisi: toplamKalem, tutar: genelToplam, saat: saatStr, zamanDamgasi: simdi })
+        });
+      } catch (err) {}
+
+      siparisDurumBannerGuncelle('iletildi');
+      document.getElementById('modal-icon').innerText = "☕";
+      document.getElementById('modal-title').innerText = "Siparişiniz İletildi!";
+      document.getElementById('modal-desc').innerText = "Siparişiniz kasaya düştü. Canlı takip çubuğundan durumunu izleyebilirsiniz.";
+      document.getElementById('modal-success').style.display = 'flex';
+
+      sepet = {}; ozelKahveSepeti = []; sepetBariniHesapla(); navigasyon('home');
+    }
+
+    function banaBirakSecimiYap() {
+      if (!isMasaModu) return;
+      let adaylar = urunler.filter(u =>
+        (u.kategori === 'kokteyl' || u.kategori === 'frozen' || u.ozel === true) &&
+        stokDurumu[String(u.id)] !== true
+      );
+      if (adaylar.length === 0) {
+        adaylar = urunler.filter(u => stokDurumu[String(u.id)] !== true);
+      }
+      if (adaylar.length === 0) {
+        bildirimGoster("Şu an stokta ürün bulunmuyor.", "⚠️");
+        return;
+      }
+      const randIndex = Math.floor(Math.random() * adaylar.length);
+      secilenRastgeleUrun = adaylar[randIndex];
+
+      document.getElementById('bb-isim').innerText = secilenRastgeleUrun.ad;
+      document.getElementById('bb-fiyat').innerText = `${secilenRastgeleUrun.fiyat} ₺`;
+      document.getElementById('bb-ikon').innerText = kategoriIkonlari[secilenRastgeleUrun.kategori] || "☕";
+
+      document.getElementById('modal-bana-birak').style.display = 'flex';
+    }
+
+    function banaBirakSepeteEkle() {
+      if (!isMasaModu || !secilenRastgeleUrun) {
+        modalKapat('modal-bana-birak');
+        return;
+      }
+      const urunId = secilenRastgeleUrun.id;
+      modalKapat('modal-bana-birak');
+      if (kahveMi(secilenRastgeleUrun)) {
+        sugarModalAc(urunId);
+      } else {
+        adetGuncelle(String(urunId), 1);
+        bildirimGoster("Seçim sepete eklendi!", "🎲");
+      }
+    }
+
+    async function adisyonGecmisiAc() {
+      if (!isMasaModu) return;
+      try {
+        const res = await fetch(`${FIREBASE_URL}/masalar/${masaNo}.json`);
+        const masaVerisi = await res.json();
+
+        const container = document.getElementById('adisyon-items-container');
+        if (!masaVerisi || !masaVerisi.urunler || masaVerisi.urunler.length === 0) {
+          container.innerHTML = `<div style="color:var(--slate-muted); text-align:center; padding:20px 0; font-size:0.85rem;">Henüz verilmiş bir siparişiniz bulunmuyor.</div>`;
+          document.getElementById('adisyon-total-amount').innerText = "0 ₺";
+        } else {
+          container.innerHTML = masaVerisi.urunler.map(u => {
+            const indirimMi = u.tutar < 0;
+            return `
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(30,41,59,0.5); padding:10px 12px; border-radius:10px; border:1px solid var(--card-border);">
+              <div>
+                <div style="font-size:0.86rem; font-weight:800; color:${indirimMi ? '#10b981' : '#fff'};">${u.adet}× ${u.ad}</div>
+                ${u.detay ? `<div style="font-size:0.72rem; color:${indirimMi ? '#a7f3d0' : '#fdba74'}; margin-top:2px;">${u.detay}</div>` : ''}
+              </div>
+              <div style="font-size:0.95rem; font-weight:900; color:${indirimMi ? '#10b981' : 'var(--fire-amber)'};">${u.tutar} ₺</div>
+            </div>`;
+          }).join('');
+          document.getElementById('adisyon-total-amount').innerText = `${masaVerisi.toplamTutar} ₺`;
+        }
+        document.getElementById('modal-adisyon-history').style.display = 'flex';
+      } catch (err) {}
+    }
+
+    function siparisDurumBannerGuncelle(durum) {
+      const banner = document.getElementById('order-tracker-banner');
+      if (!isMasaModu || !durum) {
+        banner.style.display = 'none';
+        sonBilinenDurum = null;
+        return;
+      }
+
+      banner.style.display = 'block';
+      const fill = document.getElementById('tracker-line');
+      const s1 = document.getElementById('step-1');
+      const s2 = document.getElementById('step-2');
+      const s3 = document.getElementById('step-3');
+
+      s1.classList.remove('iletildi');
+      s2.classList.remove('hazirlaniyor');
+      s3.classList.remove('hazir');
+
+      if (durum === 'iletildi') {
+        fill.style.width = '0%';
+        s1.classList.add('iletildi');
+      } else if (durum === 'hazirlaniyor') {
+        fill.style.width = '50%';
+        s1.classList.add('iletildi');
+        s2.classList.add('hazirlaniyor');
+      } else if (durum === 'hazir') {
+        fill.style.width = '100%';
+        s1.classList.add('iletildi');
+        s3.classList.add('hazir');
+        if (sonBilinenDurum !== 'hazir') {
+          kilitEkraninaBildirimGonder();
+        }
+      }
+
+      document.getElementById('tracker-time').innerText = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      sonBilinenDurum = durum;
+    }
+
+    async function stokDurumuCek() {
+      try {
+        const stokRes = await fetch(`${FIREBASE_URL}/stok_durumu.json?t=${Date.now()}`);
+        const rawStok = await stokRes.json();
+        const yeniStok = {};
+
+        if (Array.isArray(rawStok)) {
+          rawStok.forEach((val, idx) => {
+            if (val === true) yeniStok[String(idx)] = true;
+          });
+        } else if (rawStok && typeof rawStok === 'object') {
+          for (let k in rawStok) {
+            if (rawStok[k] === true) {
+              const temizId = String(k).replace(/^u_/, '');
+              yeniStok[temizId] = true;
+            }
+          }
+        }
+
+        const yeniImza = JSON.stringify(yeniStok);
+        stokDurumu = yeniStok;
+
+        const aramaAktif = Boolean((document.getElementById('menu-search-input')?.value || '').trim());
+        const modalAcik = Boolean(document.querySelector('.custom-modal[style*="display: flex"]'));
+        if (yeniImza !== sonStokImzasi && !aramaAktif && !modalAcik) {
+          sonStokImzasi = yeniImza;
+          if (document.getElementById('view-menu').classList.contains('active')) {
+            if (aktifKategori === 'kategoriler') kareKategorileriCiz();
+            else menuyuCiz();
+          }
+        } else if (!sonStokImzasi) {
+          sonStokImzasi = yeniImza;
+        }
+      } catch (err) {}
+    }
+
+    async function masaDurumunuKontrolEt() {
+      if (!isMasaModu) return false;
+      try {
+        const closeRes = await fetch(`${FIREBASE_URL}/kapali_oturumlar/${masaNo}.json`);
+        const kapanisZamani = await closeRes.json();
+        if (kapanisZamani && kapanisZamani > oturumBaslangic) {
+          oturumuZiyaretciModunaDusur();
+          return true;
+        }
+
+        const masaRes = await fetch(`${FIREBASE_URL}/masalar/${masaNo}.json`);
+        const masaVerisi = await masaRes.json();
+        if (masaVerisi && masaVerisi.urunler && masaVerisi.urunler.length > 0) {
+          siparisDurumBannerGuncelle(masaVerisi.durum || 'hazirlaniyor');
+        } else {
+          siparisDurumBannerGuncelle(null);
+        }
+      } catch (err) {}
+      return false;
+    }
+
+    function oturumuZiyaretciModunaDusur() {
+      isMasaModu = false;
+      sepet = {}; ozelKahveSepeti = [];
+      siparisDurumBannerGuncelle(null);
+      bildirimCubuguKontrol();
+      document.getElementById('canli-muzik-wrap').style.display = 'none';
+      document.getElementById('music-queue-status').style.display = 'none';
+      document.getElementById('cart-floating-bar').classList.remove('active');
+      document.getElementById('header-badge').classList.add('online-visitor');
+      document.getElementById('masa-text').innerText = "Oturum Kapandı";
+      document.querySelectorAll('.qr-only').forEach(el => el.style.display = 'none');
+      document.getElementById('quick-actions-grid').classList.add('visitor-mode');
+      document.getElementById('visitor-menu-banner').style.display = 'flex';
+      menuyuCiz();
+      document.getElementById('modal-icon').innerText = "🔒";
+      document.getElementById('modal-title').innerText = "Masa Hesabınız Kapatıldı";
+      document.getElementById('modal-desc').innerText = "Hesabınız kapandığı için bu oturum sonlandırıldı. Yeniden sipariş vermek için masadaki QR kodu tekrar okutunuz.";
+      document.getElementById('modal-success').style.display = 'flex';
+    }
+
+    function moduUygula() {
+      const headerBadge = document.getElementById('header-badge');
+      const masaText = document.getElementById('masa-text');
+      const quickGrid = document.getElementById('quick-actions-grid');
+
+      if (isMasaModu) {
+        masaText.innerText = "Masa " + masaNo;
+        document.getElementById('view-home').insertBefore(document.getElementById('menu-cta-wrap'), document.getElementById('rez-section-wrap'));
+        document.getElementById('canli-muzik-wrap').style.display = 'block';
+        bildirimCubuguKontrol();
+        document.getElementById('btn-bana-birak').style.display = 'flex';
+        document.getElementById('btn-adisyon').style.display = 'flex';
+        canliMuzikSiramiGuncelle();
+      } else {
+        headerBadge.classList.add('online-visitor');
+        masaText.innerText = "Online Ziyaretçi";
+        document.querySelectorAll('.qr-only').forEach(el => el.style.display = 'none');
+        quickGrid.classList.add('visitor-mode');
+        document.getElementById('menu-cta-sub').innerText = "Fiyatları & Lezzetleri Keşfedin";
+        document.getElementById('menu-cta-main').innerText = "DİJİTAL MENÜYÜ İNCELE";
+        document.getElementById('craft-banner-sub').innerText = "Kendi özel kahve reçeteni & fiyatını hesapla";
+        document.getElementById('visitor-menu-banner').style.display = 'flex';
+      }
+
+      const saat = new Date().getHours();
+      if (saat >= 7 && saat < 18) {
+        document.body.style.background = "linear-gradient(165deg, #2d3748 0%, #1f2937 48%, #111827 100%)";
+        const aura = document.querySelector('.splash-aura');
+        if (aura) aura.style.background = "radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(59, 130, 246, 0.15) 50%, transparent 72%)";
+      }
+    }
+
+    try { moduUygula(); } catch(e) {}
+
+    setInterval(() => {
+      stokDurumuCek();
+      if (isMasaModu) {
+        masaDurumunuKontrolEt();
+        canliMuzikSiramiGuncelle();
+      }
+    }, 3000);
+    stokDurumuCek();
+    if (isMasaModu) {
+      masaDurumunuKontrolEt();
+      canliMuzikSiramiGuncelle();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.title = orijinalBaslik;
+      const tarihInput = document.getElementById('rez-tarih');
+      if (tarihInput) {
+        const bugun = new Date().toISOString().split('T')[0];
+        tarihInput.value = bugun; tarihInput.min = bugun;
+      }
+      const splash = document.getElementById('intro-splash');
+      const bar = document.getElementById('splash-bar');
+      const num = document.getElementById('splash-num');
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 12) + 8;
+        if (progress > 100) progress = 100;
+        bar.style.width = progress + '%';
+        num.innerText = `%${progress}`;
+        if (progress === 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            splash.classList.add('hide');
+            document.body.classList.remove('loading-lock');
+            requestAnimationFrame(() => document.body.classList.add('wave-start'));
+          }, 250);
+        }
+      }, 60);
+    });
+
+    function modalKapat(id) { document.getElementById(id).style.display = 'none'; }
+    function rezervasyonaGit() { navigasyon('home'); setTimeout(() => document.getElementById('rez-section-wrap').scrollIntoView({ behavior: 'smooth' }), 100); }
+    kareKategorileriCiz();
+  </script>
+</body>
+</html>
